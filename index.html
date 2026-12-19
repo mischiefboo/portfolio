@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manhit Kohli — Portfolio Grand Prix</title>
+<meta name="claude:search" content="A cartoon racing-game portfolio for a brand manager. A tyre burnout loading screen and starting lights lead into a chase view of a race car on a winding track, where visitors drive with arrow keys, scroll or on-screen pedals and pull into pit garages to open project case studies. Bright flat colours, thick outlines and a pink city skyline, like an arcade racer. Includes a skip-to-pit-lane overview with every project and contact details.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1b1b2f;--red:#ff4d2e;--yel:#ffd23f;--sky:#8fd8ff;--pink:#ff7aa2;--grass:#5ec45e;--paper:#fffaf0}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--sky);color:var(--ink);font:600 16px/1.55 Nunito,system-ui,sans-serif}
+h1,h2,h3,.bung{font-family:Bungee,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.btn{background:var(--yel);color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:10px 16px;min-height:44px;font-weight:900;box-shadow:0 4px 0 var(--ink);transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn.red{background:var(--red);color:#fff}
+.btn.white{background:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#loader{position:fixed;inset:0;z-index:50;background:#8fd8ff;display:grid;place-items:center;overflow:hidden;transition:opacity .5s}
+#loader.gone{opacity:0;pointer-events:none}
+#loader .ground{position:absolute;left:0;right:0;bottom:0;height:34%;background:#5a5a6e;border-top:6px solid var(--ink)}
+#loader .ground::before{content:"";position:absolute;left:0;right:0;top:0;height:16px;background:repeating-linear-gradient(90deg,#ff4b4b 0 40px,#fff 40px 80px);border-bottom:4px solid var(--ink)}
+.ld{position:relative;z-index:2;text-align:center;display:grid;justify-items:center;gap:14px;padding:16px;margin-top:-6vh}
+.ld h1{font-size:clamp(34px,7vw,64px);color:#fff;-webkit-text-stroke:2px var(--ink);text-shadow:0 5px 0 var(--ink)}
+.ld p{margin:0;font-weight:900;font-size:17px}
+.tyrewrap{position:relative;width:200px;height:200px;margin-top:8px}
+#tyre{width:200px;height:200px;animation:spin .22s linear infinite;filter:drop-shadow(0 6px 0 rgba(27,27,47,.35))}
+@keyframes spin{to{transform:rotate(360deg)}}
+.puff{position:absolute;bottom:8px;width:70px;height:70px;border-radius:50%;background:#fff;border:3px solid var(--ink);opacity:0;animation:puff 1.4s ease-out infinite}
+@keyframes puff{0%{transform:translate(0,0) scale(.3);opacity:.95}100%{transform:translate(var(--dx),-120px) scale(1.7);opacity:0}}
+.rev{width:min(420px,80vw);height:26px;border:3px solid var(--ink);border-radius:13px;background:#fff;overflow:hidden;box-shadow:0 4px 0 var(--ink)}
+.rev i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5ec45e 0 55%,#ffd23f 55% 80%,#ff4b4b 80%);background-size:min(420px,80vw) 100%}
+.lights{display:flex;gap:10px;background:var(--ink);padding:10px 14px;border-radius:16px}
+.lights b{width:34px;height:34px;border-radius:50%;background:#3a3a52;border:3px solid #000}
+.lights b.on{background:#ff2b2b;box-shadow:0 0 18px #ff2b2b}
+#skipL{position:absolute;top:16px;right:16px;z-index:3}
+</style>
+<div id="loader" role="dialog" aria-label="Loading">
+  <div class="ground"></div>
+  <button class="btn white" id="skipL">Skip intro</button>
+  <div class="ld">
+    <h1>Manhit Kohli</h1>
+    <p>Brand Manager · Portfolio Grand Prix</p>
+    <div class="tyrewrap">
+      <span class="puff" style="left:-50px;--dx:-60px;animation-delay:0s"></span>
+      <span class="puff" style="left:-30px;--dx:-90px;animation-delay:.35s"></span>
+      <span class="puff" style="left:-60px;--dx:-40px;animation-delay:.7s"></span>
+      <span class="puff" style="left:-20px;--dx:-110px;animation-delay:1.05s"></span>
+      <svg id="tyre" viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="92" fill="#222" stroke="#1b1b2f" stroke-width="6"/>
+        <circle cx="100" cy="100" r="84" fill="none" stroke="#444" stroke-width="10" stroke-dasharray="14 10"/>
+        <circle cx="100" cy="100" r="60" fill="#ffd23f" stroke="#1b1b2f" stroke-width="6"/>
+        <circle cx="100" cy="100" r="50" fill="none" stroke="#ff4d2e" stroke-width="6"/>
+        <g stroke="#1b1b2f" stroke-width="9" stroke-linecap="round"><line x1="100" y1="56" x2="100" y2="144"/><line x1="56" y1="100" x2="144" y2="100"/><line x1="69" y1="69" x2="131" y2="131"/><line x1="131" y1="69" x2="69" y2="131"/></g>
+        <circle cx="100" cy="100" r="16" fill="#fff" stroke="#1b1b2f" stroke-width="6"/>
+      </svg>
+    </div>
+    <div class="rev" aria-hidden="true"><i id="revbar"></i></div>
+    <p id="ldtxt">Warming up the tyres… 0%</p>
+    <div class="lights" id="lights" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></div>
+  </div>
+</div>
+
+<style>
+#game{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hud{position:fixed;z-index:10;pointer-events:none}
+.hud>*{pointer-events:auto}
+#top{top:12px;left:12px;right:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:6px 12px;box-shadow:0 4px 0 var(--ink);line-height:1.15}
+.tag h2{font-size:17px}
+.tag small{font-weight:800;font-size:13px}
+#track{flex:1 1 260px;position:relative;height:44px;background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:0 4px 0 var(--ink)}
+#track .line{position:absolute;left:18px;right:18px;top:50%;height:6px;margin-top:-3px;background:repeating-linear-gradient(90deg,var(--ink) 0 8px,transparent 8px 14px);border-radius:3px}
+#track .flag{position:absolute;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:3px solid var(--ink);background:var(--yel);font:900 12px Nunito;display:grid;place-items:center;padding:0}
+#track .flag.fin{background:#fff;background-image:conic-gradient(#1b1b2f 25%,#fff 0 50%,#1b1b2f 0 75%,#fff 0);background-size:10px 10px}
+#track .me{position:absolute;top:50%;width:22px;height:14px;margin:-7px 0 0 -11px;background:var(--red);border:3px solid var(--ink);border-radius:5px;pointer-events:none;transition:left .1s linear}
+#speedo{left:12px;bottom:12px;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:8px 14px;box-shadow:0 4px 0 var(--ink);text-align:center;min-width:120px}
+#speedo .bung{font-size:30px}
+#speedo small{font-weight:900;font-size:13px}
+#prompt{left:50%;top:max(84px,24%);transform:translateX(-50%);display:none;text-align:center;background:var(--yel);border:3px solid var(--ink);border-radius:16px;padding:10px 18px;box-shadow:0 5px 0 var(--ink);max-width:calc(100vw - 32px);animation:bob .9s ease-in-out infinite alternate}
+#prompt.show{display:block}
+#prompt .bung{font-size:20px;display:block}
+@keyframes bob{to{transform:translateX(-50%) translateY(-6px)}}
+#hint{left:50%;top:42%;transform:translateX(-50%);background:rgba(27,27,47,.85);color:#fff;border-radius:16px;padding:12px 18px;text-align:center;font-weight:800;max-width:calc(100vw - 32px);transition:opacity .6s}
+#hint.hide{opacity:0}
+#hint kbd{background:#fff;color:var(--ink);border-radius:6px;padding:0 6px;font:900 14px Nunito}
+#pedals{right:12px;bottom:12px;display:none;gap:10px}
+.coarse #pedals{display:flex;left:12px;justify-content:space-between;pointer-events:none}.coarse #pedals .pedal{pointer-events:auto;width:76px;height:76px}.coarse #speedo{display:none}
+.pedal{width:84px;height:84px;border-radius:20px;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);font:400 15px Bungee;touch-action:none;user-select:none;-webkit-user-select:none}
+.pedal.gas{background:#5ec45e}.pedal.brk{background:#ff6b5a}
+.pedal.down{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+</style>
+<canvas id="game" aria-label="Race track. Drive with arrow keys or scroll to reach pit stops."></canvas>
+<div class="hud" id="top">
+  <div class="tag"><h2>Manhit Kohli</h2><small>Brand Manager · Jaipur</small></div>
+  <div id="track" aria-label="Track map: jump to a pit stop"><div class="line"></div><div class="me" id="me"></div></div>
+  <button class="btn" id="skip">Skip to pit lane</button>
+</div>
+<div class="hud" id="speedo"><div class="bung" id="kmh">0</div><small>KM/H</small></div>
+<div class="hud" id="prompt" role="button" tabindex="0"><span class="bung" id="ptitle">Pit 1</span><span id="psub">Press Space or tap to pit</span></div>
+<div class="hud" id="hint">Hold <kbd>↑</kbd> or <kbd>W</kbd>, scroll, or press GAS to drive.<br>Pull into each pit garage to see my work.</div>
+<div class="hud" id="pedals"><button class="pedal brk" id="brk">Brake</button><button class="pedal gas" id="gas">Gas</button></div>
+
+<style>
+#panel{position:fixed;inset:0;z-index:30;display:none;place-items:center;padding:16px;background:rgba(27,27,47,.55)}
+#panel.open{display:grid}
+.card{width:min(780px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--paper);border:4px solid var(--ink);border-radius:22px;box-shadow:0 8px 0 var(--ink);animation:pop .25s ease-out}
+@keyframes pop{from{transform:scale(.85) translateY(30px);opacity:0}}
+.card header{padding:18px 22px;border-bottom:4px solid var(--ink);display:flex;justify-content:space-between;gap:12px;align-items:flex-start;position:sticky;top:0;z-index:1}
+.card header small{font-weight:900;font-size:14px;display:block;margin-bottom:4px}
+.card header h2{font-size:clamp(26px,5vw,40px)}
+.card .x{flex:none;width:44px;height:44px;border-radius:12px;border:3px solid var(--ink);background:#fff;font:900 20px Nunito}
+.card .body{padding:18px 22px 22px}
+.card p{margin:0 0 12px;max-width:66ch}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:4px 0 16px}
+.fig{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:10px 12px;box-shadow:0 4px 0 var(--ink)}
+.fig .bung{font-size:28px;display:block;color:var(--red)}
+.fig span{font-weight:800;font-size:14px;line-height:1.25;display:block}
+.card ul{margin:0 0 14px;padding-left:20px}
+.card li{margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chips span{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:3px 12px;font-weight:800;font-size:14px}
+.tl{display:grid;gap:8px;margin:0 0 16px}
+.tl div{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:8px 12px}
+.tl b{font:400 15px Bungee;color:var(--red)}
+.reels{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-bottom:8px}
+.reel{aspect-ratio:9/16;border:3px solid var(--ink);border-radius:18px;background:linear-gradient(160deg,#ff7aa2,#ffd23f);display:grid;place-items:center;text-align:center;padding:10px;font-weight:900;box-shadow:0 4px 0 var(--ink)}
+.reel i{font-style:normal;font-size:34px;display:block}
+.tv{border:4px solid var(--ink);border-radius:18px;background:#2b2b44;color:#fff;aspect-ratio:16/9;display:grid;place-items:center;text-align:center;padding:16px;margin-bottom:14px;font-weight:800}
+.note{font-size:13px;opacity:.75;margin:0 0 12px}
+.nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:8px}
+.contact{display:grid;gap:10px;margin-bottom:12px}
+.contact a,.contact div{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:10px 14px;color:var(--ink);text-decoration:none;font-weight:900}
+</style>
+<div id="panel" aria-modal="true" role="dialog" aria-labelledby="ptl"><div class="card" id="card"></div></div>
+
+<style>
+#lane{position:fixed;inset:0;z-index:40;display:none;overflow:auto;background:var(--paper)}
+#lane.open{display:block}
+.lhead{background:var(--red);border-bottom:5px solid var(--ink);color:#fff;padding:22px 16px 26px;position:relative}
+.lhead::after{content:"";position:absolute;left:0;right:0;bottom:-21px;height:16px;background:repeating-conic-gradient(#1b1b2f 0 25%,#fff 0 50%) 0 0/16px 16px;border-bottom:4px solid var(--ink)}
+.wrap{max-width:1120px;margin:0 auto}
+.lhead .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.lhead h1{font-size:clamp(32px,6vw,52px);-webkit-text-stroke:1.5px var(--ink);text-shadow:0 4px 0 var(--ink)}
+.lhead p{margin:8px 0 0;font-size:18px;font-weight:800;max-width:60ch}
+.lbody{padding:44px 16px 40px}
+.lbody .figs{margin-bottom:28px}
+.lbody h2{font-size:26px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
+.stop{background:#fff;border:4px solid var(--ink);border-radius:20px;box-shadow:0 6px 0 var(--ink);overflow:hidden;display:flex;flex-direction:column}
+.stop .top{padding:12px 16px;border-bottom:4px solid var(--ink)}
+.stop .top small{font-weight:900}
+.stop .top h3{font-size:22px}
+.stop .mid{padding:12px 16px;flex:1}
+.stop .mid p{margin:0 0 10px}
+.stop .bot{padding:0 16px 16px}
+.lfoot{margin-top:30px;text-align:center;font-weight:800}
+</style>
+<div id="lane" aria-label="Pit lane overview">
+  <div class="lhead"><div class="wrap">
+    <div class="row"><h1>Manhit Kohli</h1><button class="btn" id="back">Back to the track</button></div>
+    <p>Brand manager with 4+ years building brands through content, creators and performance marketing.</p>
+  </div></div>
+  <div class="lbody"><div class="wrap">
+    <div class="figs" id="lfigs"></div>
+    <h2>The pit stops</h2>
+    <div class="grid" id="lgrid"></div>
+    <p class="lfoot">manhitkohli@gmail.com · +91 73403 44338 · Jaipur, India</p>
+  </div></div>
+</div>
+
+<script>
+{
+/* ---------- content ---------- */
+const FIGS=[["3Cr+","Organic views driven"],["₹3L+","Event revenue added at TPF"],["30+","Brands served"],["300+","Creators managed"],["1","National TV ad written"]];
+const fig=a=>`<div class="figs">${a.map(([n,l])=>`<div class="fig"><b class="bung">${n}</b><span>${l}</span></div>`).join('')}</div>`;
+const chips=a=>`<div class="chips">${a.map(c=>`<span>${c}</span>`).join('')}</div>`;
+const STOPS=[
+ {id:'about',seg:80,pit:'Garage 1',title:'About Manhit',color:'#ffd23f',sum:'From editing streams at 16 to leading marketing for a two-city entertainment brand.',
+  html:`<p>I started editing videos for streamers at 16 and never left marketing. Every step since has been about one thing: turning content into reach, and reach into revenue.</p>
+  <div class="tl"><div><b>Age 16</b><span>Video editor for streamers and influencers</span></div><div><b>Age 18</b><span>Sold keychains, ran my first influencer campaign</span></div><div><b>2023</b><span>Intern at The Pink Falcon, promoted to social media manager</span></div><div><b>2024</b><span>Founded Mako Marketing, grew to 30+ brands</span></div><div><b>2026</b><span>Marketing Lead, The Pink Falcon</span></div></div>
+  ${fig(FIGS)}`},
+ {id:'tpf',seg:260,pit:'Pit 2',title:'The Pink Falcon',color:'#ff7aa2',sum:'Marketing Lead for an indoor entertainment venue in Gurgaon and Jaipur.',
+  html:`<p><b>Marketing Lead · Gurgaon &amp; Jaipur · 2026 – present.</b> I own the brand across every channel, from reels to events to creators.</p>
+  ${fig([["2Cr+","Organic views from viral reels"],["₹3L+","Event revenue in the first 6 months"],["300+","Creators in the influencer program"],["5","Platforms run end to end"]])}
+  <ul><li>Grew pages on Instagram, YouTube, LinkedIn, Facebook and Reddit.</li><li>Promoted to full brand ownership within a year.</li><li>Lead a team covering social, design and influencer marketing.</li></ul>`},
+ {id:'mako',seg:440,pit:'Pit 3',title:'Mako Marketing',color:'#5ec45e',sum:'My own agency: 30+ brands, including Sony and Royal Enfield.',
+  html:`<p><b>Founder · 2024 – 2025.</b> I built a full-service agency from zero, with my own team, and ran it profitably while still in college.</p>
+  ${fig([["₹1.2–1.8L","Monthly revenue"],["30+","Brands served"]])}
+  ${chips(['Sony','Royal Enfield','IIM Jammu','IIT Roorkee','The Pink Falcon'])}
+  <ul><li>Delivered content creation, influencer marketing and performance marketing on Meta and Google Ads.</li><li>Grew the team and client list every month; won back The Pink Falcon as the largest account.</li></ul>`},
+ {id:'bihar',seg:620,pit:'Pit 4',title:'Bihar State Olympics',color:'#8fd8ff',sum:'Side project: 3.5Cr+ views and a national TV ad.',
+  html:`<p><b>Marketing Lead · side project · 2026.</b> I ran the campaign that put the state games in front of millions.</p>
+  ${fig([["3.5Cr+","Views across the campaign"],["1","National TV ad written"]])}
+  <div class="tv">📺 TV ad clip goes here</div>
+  <ul><li>Planned and ran the creator campaign that drove reach.</li><li>Wrote the campaign ad, telecast on national television.</li></ul>`},
+ {id:'reels',seg:790,pit:'Pit 5',title:'The Reels Wall',color:'#ffb347',sum:'My best-performing short-form content.',
+  html:`<p>Short-form is where my numbers come from. These are the reels that did the heavy lifting.</p>
+  <p class="note">Reel slots below are placeholders until the links are added.</p>
+  <div class="reels">${[1,2,3,4,5,6].map(n=>`<div class="reel"><span><i>▶</i>Reel ${n}</span></div>`).join('')}</div>`},
+ {id:'contact',seg:940,pit:'Podium',title:'Let’s race together',color:'#ffd23f',sum:'Hiring a brand manager or need a campaign? Get in touch.',
+  html:`<p>Looking for brand manager, social media head or marketing head roles, and open to side projects.</p>
+  <div class="contact"><a href="https://wa.me/917340344338"><span>WhatsApp</span><span>+91 73403 44338 →</span></a><div><span>Email</span><span>manhitkohli@gmail.com <button class="btn white" id="copy" style="min-height:36px;padding:4px 10px">Copy</button></span></div><div><span>Based in</span><span>Jaipur, India</span></div></div>`}
+];
+
+/* ---------- canvas & road engine ---------- */
+const cv=document.getElementById('game'),ctx=cv.getContext('2d');
+let W=0,H=0,dpr=1;
+const resize=()=>{dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)};
+addEventListener('resize',resize);resize();
+if(matchMedia('(pointer:coarse)').matches)document.documentElement.classList.add('coarse');
+
+const SL=200,RW=2000,CAMH=1000,DRAW=180,DEPTH=1/Math.tan(50*Math.PI/180),PZ=CAMH*DEPTH,MAXS=SL*60;
+const segs=[];
+const lastY=()=>segs.length?segs[segs.length-1].p2.w.y:0;
+const addSeg=(curve,y)=>{const n=segs.length;segs.push({i:n,curve,sprites:[],clip:0,p1:{w:{y:lastY(),z:n*SL},c:{},s:{}},p2:{w:{y,z:(n+1)*SL},c:{},s:{}}})};
+const ein=(a,b,p)=>a+(b-a)*p*p,eio=(a,b,p)=>a+(b-a)*(-Math.cos(p*Math.PI)/2+.5);
+const road=(e,h,l,c,ht)=>{const y0=lastY(),y1=y0+ht*SL,t=e+h+l;for(let n=0;n<e;n++)addSeg(ein(0,c,n/e),eio(y0,y1,n/t));for(let n=0;n<h;n++)addSeg(c,eio(y0,y1,(e+n)/t));for(let n=0;n<l;n++)addSeg(eio(c,0,n/l),eio(y0,y1,(e+h+n)/t))};
+road(0,50,0,0,0);road(20,40,20,0,0);road(25,50,25,3,20);road(0,40,0,0,0);road(25,40,25,-2.5,-30);road(25,60,25,0,0);road(25,50,25,4,25);road(25,60,25,0,-15);road(25,50,25,-3,0);road(25,80,25,0,10);road(0,320,0,0,0);
+const TL=segs.length*SL,FIN=STOPS[STOPS.length-1].seg;
+
+/* ---------- sprites (drawn once, cartoon style) ---------- */
+const INK='#1b1b2f';
+const mk=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.lineJoin='round';g.lineCap='round';g.strokeStyle=INK;f(g,w,h);return c};
+const rr=(g,x,y,w,h,r)=>{g.beginPath();g.roundRect(x,y,w,h,r)};
+const fs=(g,fill,lw=8)=>{g.fillStyle=fill;g.fill();g.lineWidth=lw;g.stroke()};
+const circ=(g,x,y,r,fill,lw=8)=>{g.beginPath();g.arc(x,y,r,0,7);fs(g,fill,lw)};
+let SP={};
+const buildSprites=()=>{
+ SP.tree=mk(220,300,g=>{rr(g,92,180,36,110,8);fs(g,'#a0673a');circ(g,70,150,62,'#3fb950');circ(g,150,150,62,'#3fb950');circ(g,110,90,78,'#4fd15f');g.fillStyle='rgba(255,255,255,.35)';g.beginPath();g.arc(85,70,20,0,7);g.fill()});
+ SP.palm=mk(240,340,g=>{g.lineWidth=26;g.strokeStyle=INK;g.beginPath();g.moveTo(120,330);g.quadraticCurveTo(100,200,125,90);g.stroke();g.lineWidth=16;g.strokeStyle='#c98a4b';g.stroke();g.strokeStyle=INK;for(const a of[-2.6,-2,-1.2,-.5,.2]){g.beginPath();g.moveTo(125,90);g.quadraticCurveTo(125+Math.cos(a)*70,70+Math.sin(a)*70,125+Math.cos(a)*115,110+Math.sin(a)*60);g.lineWidth=30;g.strokeStyle=INK;g.stroke();g.lineWidth=20;g.strokeStyle='#3fb950';g.stroke()}});
+ SP.cone=mk(100,120,g=>{g.beginPath();g.moveTo(50,8);g.lineTo(88,104);g.lineTo(12,104);g.closePath();fs(g,'#ff8a2b',7);g.fillStyle='#fff';g.fillRect(30,55,40,14);rr(g,4,100,92,16,5);fs(g,'#ff8a2b',7)});
+ SP.tyres=mk(170,190,g=>{for(let k=0;k<3;k++){rr(g,10,128-k*56,150,56,22);fs(g,'#2a2a2a',7);g.fillStyle=k%2?'#ff4b4b':'#fff';g.fillRect(30,146-k*56,110,8)}});
+ SP.stand=mk(700,300,g=>{rr(g,10,40,680,250,14);fs(g,'#d8d8e4');const cols=['#ff4d2e','#ffd23f','#5ec45e','#4aa8ff','#ff7aa2','#fff'];for(let r=0;r<5;r++){g.fillStyle='#b9b9c9';g.fillRect(20,90+r*38,660,10);for(let x=36;x<670;x+=26){g.fillStyle=cols[(x*7+r*3)%6];g.beginPath();g.arc(x+(r%2)*12,82+r*38,10,0,7);g.fill()}}rr(g,0,10,700,40,10);fs(g,'#ff4d2e')});
+ SP.board=(a,b,col)=>mk(560,340,g=>{rr(g,90,200,26,140,6);fs(g,'#8a8a9a',6);rr(g,444,200,26,140,6);fs(g,'#8a8a9a',6);rr(g,10,10,540,210,22);fs(g,col,10);g.textAlign='center';g.fillStyle=INK;g.font='92px Bungee';g.fillText(a,280,118);g.font='800 38px Nunito';g.fillText(b,280,180)});
+ SP.garage=(s)=>mk(760,470,g=>{rr(g,20,150,720,310,14);fs(g,'#f4f1ea');rr(g,60,230,640,230,10);fs(g,'#9aa0ad');g.lineWidth=5;for(let y=250;y<450;y+=22){g.beginPath();g.moveTo(66,y);g.lineTo(694,y);g.stroke()}rr(g,0,130,760,40,10);fs(g,s.color);rr(g,70,10,620,110,20);fs(g,'#fff',10);g.fillStyle=s.color;rr(g,70,10,620,40,20);g.fill();g.lineWidth=10;g.stroke();g.textAlign='center';g.fillStyle=INK;g.font='30px Bungee';g.fillText(s.pit.toUpperCase(),380,42);g.font=(s.title.length>16?'40':'50')+'px Bungee';g.fillText(s.title.toUpperCase(),380,104)});
+ SP.arch=(txt)=>mk(1100,560,g=>{rr(g,30,100,70,460,10);fs(g,'#fff');rr(g,1000,100,70,460,10);fs(g,'#fff');rr(g,10,40,1080,150,18);g.save();g.clip();for(let x=0;x<1100;x+=50)for(let y=40;y<190;y+=50){g.fillStyle=((x+y)/50)%2?'#fff':INK;g.fillRect(x,y,50,50)}g.restore();g.lineWidth=12;g.strokeStyle=INK;rr(g,10,40,1080,150,18);g.stroke();rr(g,300,60,500,110,16);fs(g,'#ffd23f',10);g.textAlign='center';g.fillStyle=INK;g.font='72px Bungee';g.fillText(txt,550,142)});
+ SP.flag=mk(160,300,g=>{rr(g,20,10,14,290,4);fs(g,'#8a8a9a',5);g.beginPath();g.moveTo(34,20);g.quadraticCurveTo(90,0,150,30);g.lineTo(150,110);g.quadraticCurveTo(90,80,34,100);g.closePath();fs(g,'#ff4d2e',7)});
+ // background layers
+ SP.clouds=mk(2000,260,g=>{for(const[x,y,s]of[[120,80,1],[560,140,.8],[900,60,1.2],[1350,120,.9],[1750,70,1.1]]){g.fillStyle='#fff';g.lineWidth=6;for(const[dx,dy,r]of[[0,0,40],[45,-20,50],[95,0,42],[50,15,45]]){g.beginPath();g.arc(x+dx*s,y+dy*s,r*s,0,7);g.stroke()}for(const[dx,dy,r]of[[0,0,40],[45,-20,50],[95,0,42],[50,15,45]]){g.beginPath();g.arc(x+dx*s,y+dy*s,r*s,0,7);g.fill()}}});
+ SP.hills=mk(2000,240,g=>{g.beginPath();g.moveTo(0,240);for(let x=0;x<=2000;x+=10)g.lineTo(x,120-Math.sin(x/160)*40-Math.sin(x/53)*14);g.lineTo(2000,240);g.closePath();fs(g,'#8be08b',6)});
+ SP.city=mk(2000,230,g=>{const pal=['#ff9fb5','#f77fa0','#ffb3c6','#ff8fa8'];let x=0,k=0;while(x<2000){const w=60+((k*37)%70),h=60+((k*53)%120);rr(g,x,230-h,w,h+10,4);fs(g,pal[k%4],5);if(k%5==2){g.beginPath();g.arc(x+w/2,230-h,w/2.4,Math.PI,0);fs(g,pal[(k+1)%4],5)}g.fillStyle='#fff4c2';for(let wy=230-h+16;wy<218;wy+=26)for(let wx=x+10;wx<x+w-14;wx+=20){g.fillRect(wx,wy,9,12)}x+=w+6;k++}});
+ // place sprites
+ const put=(i,img,off,ww)=>{if(segs[i])segs[i].sprites.push({img,off,ww})};
+ put(14,SP.arch('START'),0,RW*2.9);
+ put(FIN+8,SP.arch('FINISH'),0,RW*2.9);
+ for(let i=20;i<FIN+60;i+=1){
+  if(i%9==0)put(i,i%27?SP.tree:SP.palm,-(1.6+(i%4)*.35),i%27?1100:1300);
+  if(i%11==0&&!STOPS.some(s=>Math.abs(s.seg-i)<8))put(i,SP.tree,1.7+(i%3)*.4,1100);
+  if(i%23==0)put(i,SP.cone,-1.15,260);
+  if(i%31==0)put(i,SP.tyres,1.15,420);
+ }
+ put(30,SP.stand,-1.4,4200);put(FIN+2,SP.stand,-1.4,4200);put(FIN+20,SP.stand,1.4,4200);
+ [[170,'3CR+','organic views','#ffd23f'],[350,'₹3L+','event revenue','#8fd8ff'],[530,'300+','creators managed','#ff7aa2'],[705,'30+','brands served','#5ec45e'],[870,'1 TV AD','telecast nationally','#ffb347']].forEach(([i,a,b,c])=>put(i,SP.board(a,b,c),-1.3,1900));
+ STOPS.forEach(s=>{put(s.seg,SP.garage(s),1.25,3000);put(s.seg-14,SP.flag,1.15,520);put(s.seg+4,SP.flag,1.15,520)});
+};
+
+/* ---------- state ---------- */
+let pos=0,speed=0,keys={},gas=false,brk=false,t=0,skyOff=0,near=null,panelOpen=false,warp=null,started=false,hinted=false;
+const smoke=[];
+const proj=(p,cx,cy,cz)=>{p.c.x=-cx;p.c.y=p.w.y-cy;p.c.z=p.w.z-cz;p.s.k=DEPTH/p.c.z;p.s.x=Math.round(W/2+p.s.k*p.c.x*W/2);p.s.y=Math.round(H/2-p.s.k*p.c.y*H/2);p.s.w=Math.round(p.s.k*RW*W/2)};
+const poly=(x1,y1,x2,y2,x3,y3,x4,y4,c)=>{y1+=1;y2+=1;ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.lineTo(x3,y3);ctx.lineTo(x4,y4);ctx.closePath();ctx.fill()};
+
+const drawBg=()=>{
+ const g=ctx.createLinearGradient(0,0,0,H*.6);g.addColorStop(0,'#5ec2ff');g.addColorStop(1,'#c8f0ff');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='#ffe36b';ctx.strokeStyle=INK;ctx.lineWidth=4;ctx.beginPath();ctx.arc(W*.8,H*.14,Math.min(W,H)*.07,0,7);ctx.fill();ctx.stroke();
+ ctx.fillStyle='#5ec45e';ctx.fillRect(0,H*.5,W,H*.5);
+ const lay=(img,sp,base,sc)=>{const w=img.width*sc,h=img.height*sc;let x=-(((skyOff*sp)%w)+w)%w;for(;x<W;x+=w)ctx.drawImage(img,x,base-h,w,h)};
+ const sc=Math.max(.6,Math.min(1.1,W/1400));
+ lay(SP.clouds,.15,H*.36,sc);lay(SP.hills,.3,H*.53,sc);lay(SP.city,.5,H*.53,sc*.9);
+};
+
+const drawRoad=()=>{
+ const base=segs[Math.floor(pos/SL)%segs.length],bp=(pos%SL)/SL;
+ const py=eio(base.p1.w.y,base.p2.w.y,bp)*0+ (base.p1.w.y+(base.p2.w.y-base.p1.w.y)*bp);
+ let maxy=H,x=0,dx=-(base.curve*bp);
+ for(let n=0;n<DRAW;n++){
+  const s=segs[base.i+n];if(!s)break;
+  proj(s.p1,x,py+CAMH,pos);proj(s.p2,x+dx,py+CAMH,pos);x+=dx;dx+=s.curve;s.clip=maxy;
+  if(s.p1.c.z<=DEPTH||s.p2.s.y>=s.p1.s.y||s.p2.s.y>=maxy)continue;
+  const a=s.p1.s,b=s.p2.s,dark=Math.floor(s.i/3)%2;
+  ctx.fillStyle=dark?'#56bd56':'#64cc64';ctx.fillRect(0,b.y,W,a.y-b.y+1);
+  const r1=a.w/7,r2=b.w/7;
+  poly(a.x-a.w-r1,a.y,a.x-a.w,a.y,b.x-b.w,b.y,b.x-b.w-r2,b.y,dark?'#ff4b4b':'#fff');
+  poly(a.x+a.w+r1,a.y,a.x+a.w,a.y,b.x+b.w,b.y,b.x+b.w+r2,b.y,dark?'#ff4b4b':'#fff');
+  poly(a.x-a.w-r1*1.15,a.y,a.x-a.w-r1,a.y,b.x-b.w-r2,b.y,b.x-b.w-r2*1.15,b.y,INK);
+  poly(a.x+a.w+r1*1.15,a.y,a.x+a.w+r1,a.y,b.x+b.w+r2,b.y,b.x+b.w+r2*1.15,b.y,INK);
+  poly(a.x-a.w,a.y,a.x+a.w,a.y,b.x+b.w,b.y,b.x-b.w,b.y,dark?'#5a5a70':'#62627a');
+  if(!dark){const l1=a.w/36,l2=b.w/36;poly(a.x-l1,a.y,a.x+l1,a.y,b.x+l2,b.y,b.x-l2,b.y,'#fff')}
+  if(s.i>=12&&s.i<=15||s.i>=FIN+6&&s.i<=FIN+9){const q=4;for(let k=0;k<q*2;k++){const f=k/(q*2),f2=(k+1)/(q*2);poly(a.x-a.w+2*a.w*f,a.y,a.x-a.w+2*a.w*f2,a.y,b.x-b.w+2*b.w*f2,b.y,b.x-b.w+2*b.w*f,b.y,(k+s.i)%2?'#fff':INK)}}
+  maxy=b.y;
+ }
+ for(let n=DRAW-1;n>0;n--){
+  const s=segs[base.i+n];if(!s||s.p1.c.z<=DEPTH)continue;
+  for(const sp of s.sprites){
+   const k=s.p1.s.k,dw=sp.ww*k*W/2,dh=dw*sp.img.height/sp.img.width;
+   let dx2=s.p1.s.x+k*sp.off*RW*W/2;dx2+=sp.off<0?-dw:sp.off>0?0:-dw/2;
+   const dy=s.p1.s.y-dh,ch=Math.max(0,dy+dh-s.clip);
+   if(ch>=dh||dw<2)continue;
+   ctx.drawImage(sp.img,0,0,sp.img.width,sp.img.height-sp.img.height*ch/dh,dx2,dy,dw,dh-ch);
+  }
+ }
+ return base;
+};
+
+const drawCar=(curve)=>{
+ const u=Math.min(W*.0033,H*.0052,3.4),cx=W/2,by=H-14-u*6+Math.sin(t*(4+Math.abs(speed)/MAXS*30))*Math.min(2,Math.abs(speed)/MAXS*3);
+ ctx.save();ctx.translate(cx,by);ctx.rotate(-curve*.02*Math.min(1,Math.abs(speed)/MAXS*1.5));ctx.lineJoin='round';ctx.strokeStyle=INK;ctx.lineWidth=Math.max(2.5,u*1.6);
+ const R=(x,y,w,h,r,f)=>{ctx.beginPath();ctx.roundRect(x*u,y*u,w*u,h*u,r*u);ctx.fillStyle=f;ctx.fill();ctx.stroke()};
+ ctx.fillStyle='rgba(27,27,47,.3)';ctx.beginPath();ctx.ellipse(0,0,58*u,7*u,0,0,7);ctx.fill();
+ ctx.beginPath();ctx.moveTo(-40*u,-20*u);ctx.lineTo(-20*u,-24*u);ctx.moveTo(40*u,-20*u);ctx.lineTo(20*u,-24*u);ctx.stroke();
+ for(const sx of[-1,1]){const x0=sx<0?-56:34;R(x0,-38,22,38,7,'#2a2a2a');ctx.save();ctx.beginPath();ctx.roundRect(x0*u,-38*u,22*u,38*u,7*u);ctx.clip();ctx.strokeStyle='#555';ctx.lineWidth=u*1.6;const off=(pos/40)%9;for(let y=-40;y<4;y+=9){ctx.beginPath();ctx.moveTo((x0+3)*u,(y+off)*u);ctx.lineTo((x0+19)*u,(y+off)*u);ctx.stroke()}ctx.restore();ctx.beginPath();ctx.roundRect(x0*u,-38*u,22*u,38*u,7*u);ctx.stroke();ctx.fillStyle='#ffd23f';ctx.fillRect((x0+8)*u,-36*u,6*u,4*u)}
+ R(-30,-18,60,13,4,'#33334a');
+ R(-34,-34,15,18,5,'#ff4d2e');R(19,-34,15,18,5,'#ff4d2e');
+ ctx.beginPath();ctx.moveTo(-22*u,-17*u);ctx.lineTo(-14*u,-48*u);ctx.lineTo(14*u,-48*u);ctx.lineTo(22*u,-17*u);ctx.closePath();ctx.fillStyle='#ff4d2e';ctx.fill();ctx.stroke();
+ ctx.fillStyle='#fff';ctx.fillRect(-4*u,-46*u,8*u,28*u);
+ ctx.beginPath();ctx.arc(0,-55*u,10*u,0,7);ctx.fillStyle='#ffd23f';ctx.fill();ctx.stroke();ctx.fillStyle='#ff4d2e';ctx.fillRect(-10*u,-57*u,20*u,4*u);
+ ctx.lineWidth=Math.max(3,u*3);ctx.beginPath();ctx.arc(0,-52*u,15*u,Math.PI*1.08,Math.PI*1.92);ctx.stroke();ctx.lineWidth=Math.max(2.5,u*1.6);
+ R(-12,-74,4,28,1,'#33334a');R(8,-74,4,28,1,'#33334a');
+ R(-40,-84,80,13,3,'#ff4d2e');R(-44,-90,7,24,2,'#fff');R(37,-90,7,24,2,'#fff');
+ ctx.fillStyle='#fff';ctx.font=`${10*u}px Bungee`;ctx.textAlign='center';ctx.fillText('MK',0,-73.5*u);
+ const bl=brk||keys.down;ctx.fillStyle=bl||Math.floor(t*4)%2?'#ff2b2b':'#7a1f1f';ctx.beginPath();ctx.roundRect(-4*u,-15*u,8*u,6*u,2*u);ctx.fill();ctx.stroke();
+ ctx.restore();
+ return{u,cx,by};
+};
+
+const drawFx=(car,accel)=>{
+ const sp=speed/MAXS;
+ if(accel&&sp<.55&&sp>=0&&!panelOpen){for(const sx of[-45,45])smoke.push({x:car.cx+sx*car.u,y:car.by-4*car.u,r:6*car.u,vx:sx*.02+(Math.random()-.5)*1.2,vy:-1-Math.random(),a:1})}
+ for(let i=smoke.length-1;i>=0;i--){const p=smoke[i];p.x+=p.vx;p.y+=p.vy;p.r+=.6*car.u;p.a-=.025;if(p.a<=0){smoke.splice(i,1);continue}ctx.globalAlpha=p.a*.9;ctx.fillStyle='#fff';ctx.strokeStyle=INK;ctx.lineWidth=2;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();ctx.stroke()}
+ ctx.globalAlpha=1;
+ if(sp>.7){ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=3;const n=Math.floor((sp-.7)*40);for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,r1=Math.max(W,H)*(.35+Math.random()*.2),r2=r1+40+Math.random()*80;const cx=W/2,cy=H*.5;ctx.beginPath();ctx.moveTo(cx+Math.cos(a)*r1,cy+Math.sin(a)*r1*.7);ctx.lineTo(cx+Math.cos(a)*r2,cy+Math.sin(a)*r2*.7);ctx.stroke()}}
+};
+
+/* ---------- HUD ---------- */
+const $=id=>document.getElementById(id);
+const trk=$('track'),me=$('me'),prompt=$('prompt');
+STOPS.forEach((s,i)=>{const b=document.createElement('button');b.className='flag'+(s.id=='contact'?' fin':'');b.textContent=s.id=='contact'?'':i+1;b.title=s.title;b.setAttribute('aria-label','Drive to '+s.title);b.style.left=`calc(18px + (100% - 36px) * ${s.seg/(FIN+10)})`;b.onclick=()=>goTo(i);trk.appendChild(b)});
+const goTo=i=>{closePanel();lane.classList.remove('open');warp={from:pos,to:Math.max(0,STOPS[i].seg*SL-PZ-12*SL),t:0,open:i}};
+
+/* ---------- panel ---------- */
+const panel=$('panel'),card=$('card'),lane=$('lane');
+let cur=0;
+const openPanel=i=>{cur=i;const s=STOPS[i];panelOpen=true;
+ card.innerHTML=`<header style="background:${s.color}"><div><small>${s.pit}</small><h2 id="ptl">${s.title}</h2></div><button class="x" id="cx" aria-label="Close">✕</button></header><div class="body">${s.html}<div class="nav">${i>0?`<button class="btn white" id="pv">← ${STOPS[i-1].title}</button>`:'<span></span>'}${i<STOPS.length-1?`<button class="btn red" id="nx">Back on track →</button>`:`<button class="btn white" id="lp">See the pit lane</button>`}</div></div>`;
+ panel.classList.add('open');$('cx').onclick=closePanel;const pv=$('pv'),nx=$('nx'),lp=$('lp'),cp=$('copy');
+ if(pv)pv.onclick=()=>openPanel(i-1);if(nx)nx.onclick=()=>{closePanel();speed=MAXS*.45};if(lp)lp.onclick=()=>{closePanel();openLane()};
+ if(cp)cp.onclick=()=>{navigator.clipboard?.writeText('manhitkohli@gmail.com').then(()=>cp.textContent='Copied',()=>cp.textContent='Select it')};
+ $('cx').focus()};
+const closePanel=()=>{panel.classList.remove('open');panelOpen=false};
+panel.addEventListener('click',e=>{if(e.target===panel)closePanel()});
+
+const openLane=()=>{lane.classList.add('open');panelOpen=true;$('back').focus()};
+$('lfigs').innerHTML=FIGS.map(([n,l])=>`<div class="fig"><b class="bung">${n}</b><span>${l}</span></div>`).join('');
+$('lgrid').innerHTML=STOPS.map((s,i)=>`<article class="stop"><div class="top" style="background:${s.color}"><small>${s.pit}</small><h3>${s.title}</h3></div><div class="mid"><p>${s.sum}</p></div><div class="bot"><button class="btn white" data-i="${i}">Open</button></div></article>`).join('');
+$('lgrid').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){lane.classList.remove('open');openPanel(+b.dataset.i)}});
+$('skip').onclick=openLane;$('back').onclick=()=>{lane.classList.remove('open');panelOpen=false};
+
+/* ---------- input ---------- */
+const km={ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down'};
+addEventListener('keydown',e=>{
+ if(e.key==='Escape'){if(panel.classList.contains('open'))closePanel();else if(lane.classList.contains('open')){lane.classList.remove('open');panelOpen=false}return}
+ if(panelOpen)return;
+ if(km[e.code]){keys[km[e.code]]=true;e.preventDefault()}
+ if((e.code==='Space'||e.code==='Enter')&&near!=null){e.preventDefault();openPanel(near)}
+});
+addEventListener('keyup',e=>{if(km[e.code])keys[km[e.code]]=false});
+addEventListener('wheel',e=>{if(panelOpen||!started)return;speed+=Math.max(-120,Math.min(120,e.deltaY))*MAXS*.0035},{passive:true});
+let ty=null;
+cv.addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});
+cv.addEventListener('touchmove',e=>{if(ty==null||panelOpen)return;const y=e.touches[0].clientY;speed+=(ty-y)*MAXS*.006;ty=y},{passive:true});
+const pedal=(el,set)=>{const on=e=>{e.preventDefault();set(true);el.classList.add('down')},off=()=>{set(false);el.classList.remove('down')};el.addEventListener('pointerdown',on);for(const ev of['pointerup','pointerleave','pointercancel'])el.addEventListener(ev,off)};
+pedal($('gas'),v=>gas=v);pedal($('brk'),v=>brk=v);
+prompt.onclick=()=>{if(near!=null)openPanel(near)};
+prompt.onkeydown=e=>{if(e.key==='Enter'&&near!=null)openPanel(near)};
+
+/* ---------- loop ---------- */
+let last=performance.now();
+const frame=now=>{
+ const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;
+ const up=(keys.up||gas)&&!panelOpen&&started,dn=(keys.down||brk)&&!panelOpen&&started;
+ if(warp){warp.t+=dt/1.1;const p=Math.min(1,warp.t);pos=eio(warp.from,warp.to,p);speed=MAXS*.6*Math.sin(p*Math.PI);if(p>=1){speed=0;const i=warp.open;warp=null;openPanel(i)}}
+ else{
+  if(up)speed+=MAXS/2.4*dt;else if(dn)speed-=MAXS*1.1*dt;
+  else{const f=MAXS/2.2*dt;speed=Math.abs(speed)<=f?0:speed-Math.sign(speed)*f}
+  if(panelOpen)speed*=.85;
+  speed=Math.max(-MAXS*.3,Math.min(MAXS,speed));
+  pos+=speed*dt;
+  const maxP=(FIN+10)*SL-PZ;if(pos<0){pos=0;speed=Math.max(0,speed)}if(pos>maxP){pos=maxP;speed=Math.min(0,speed)}
+ }
+ if(!hinted&&pos>SL*6){hinted=true;$('hint').classList.add('hide')}
+ const base=segs[Math.floor(pos/SL)];
+ skyOff+=base.curve*speed*dt*.002;
+ drawBg();drawRoad();const car=drawCar(base.curve);drawFx(car,up&&!warp);
+ // near pit?
+ const cz=pos+PZ;near=null;
+ STOPS.forEach((s,i)=>{const d=s.seg*SL-cz;if(d>-2*SL&&d<34*SL)near=i});
+ if(near!=null&&!panelOpen&&!warp){$('ptitle').textContent=`${STOPS[near].pit}: ${STOPS[near].title}`;prompt.classList.add('show')}else prompt.classList.remove('show');
+ $('kmh').textContent=Math.round(Math.abs(speed)/MAXS*320);
+ me.style.left=`calc(18px + (100% - 36px) * ${Math.min(1,cz/((FIN+10)*SL))})`;
+ requestAnimationFrame(frame);
+};
+
+/* ---------- loader ---------- */
+const go=()=>{if(started)return;started=true;$('loader').classList.add('gone');setTimeout(()=>{$('loader').style.display='none'},600)};
+$('skipL').onclick=go;
+const runLoader=async()=>{
+ const t0=performance.now(),dur=matchMedia('(prefers-reduced-motion:reduce)').matches?300:2200;
+ await new Promise(r=>{const tick=()=>{const p=Math.min(1,(performance.now()-t0)/dur);$('revbar').style.width=p*100+'%';$('ldtxt').textContent=(p<.5?'Warming up the tyres… ':p<.9?'Revving the engine… ':'Ready… ')+Math.round(p*100)+'%';if(p<1&&!started)requestAnimationFrame(tick);else r()};tick()});
+ const L=[...document.querySelectorAll('#lights b')];
+ for(const b of L){if(started)return;b.classList.add('on');await new Promise(r=>setTimeout(r,330))}
+ await new Promise(r=>setTimeout(r,450));L.forEach(b=>b.classList.remove('on'));$('ldtxt').textContent='Lights out — and away we go!';
+ await new Promise(r=>setTimeout(r,500));go();
+};
+
+if(document.documentElement.classList.contains('coarse'))$('hint').innerHTML='Hold <b>GAS</b> or swipe up to drive.<br>Pull into each pit garage to see my work.';
+const start=d=>{
+ if(d&&typeof d.pos==='number')pos=d.pos;
+ window.claude?.hot?.snapshot?.(()=>({pos}));
+ (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{buildSprites();requestAnimationFrame(frame)});
+ if(d&&typeof d.pos==='number')go();else runLoader();
+};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
