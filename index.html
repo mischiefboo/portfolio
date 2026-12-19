@@ -3,214 +3,466 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Manhit Kohli — Portfolio Grand Prix</title>
-<meta name="claude:search" content="A cartoon racing-game portfolio for a brand manager. A tyre burnout loading screen and starting lights lead into a chase view of a race car on a winding track, where visitors drive with arrow keys, scroll or on-screen pedals and pull into pit garages to open project case studies. Bright flat colours, thick outlines and a pink city skyline, like an arcade racer. Includes a skip-to-pit-lane overview with every project and contact details.">
+<title>Manhit Kohli — Portfolio Garage</title>
+<meta name="claude:search" content="An interactive racing-garage portfolio for a brand manager. A roller shutter opens on a dark navy pit garage with a seated driver and a detailed race car; choosing the driver or a car part, such as the front wing, sidepod or rear wing, pans the camera to it and opens that project in a side panel. A Race button starts an arcade driving mode with pit stops. Styled like a modern motorsport team garage in navy, red and yellow.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,400;0,600;0,700;0,900;1,900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--ink:#1b1b2f;--red:#ff4d2e;--yel:#ffd23f;--sky:#8fd8ff;--pink:#ff7aa2;--grass:#5ec45e;--paper:#fffaf0}
+:root{color-scheme:dark;--navy:#0c1433;--navy2:#16224d;--red:#e2112f;--yel:#ffc906;--ink:#05070f;--txt:#eef1f8;--mut:#a9b2cc}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;overflow:hidden;background:var(--sky);color:var(--ink);font:600 16px/1.55 Nunito,system-ui,sans-serif}
-h1,h2,h3,.bung{font-family:Bungee,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--navy);color:var(--txt);font:400 16px/1.55 "Titillium Web",system-ui,sans-serif}
+h1,h2,h3,h4{font-weight:900;line-height:1.05;margin:0}
 button{font:inherit;cursor:pointer}
-button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.btn{background:var(--yel);color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:10px 16px;min-height:44px;font-weight:900;box-shadow:0 4px 0 var(--ink);transition:transform .08s}
-.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
-.btn.red{background:var(--red);color:#fff}
-.btn.white{background:#fff}
+button:focus-visible,a:focus-visible,.part:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.btn{background:rgba(255,255,255,.08);color:var(--txt);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:9px 16px;min-height:44px;font-weight:700;backdrop-filter:blur(6px);transition:background .15s}
+.btn:hover{background:rgba(255,255,255,.16)}
+.btn.y{background:var(--yel);color:var(--ink);border-color:var(--yel)}
+.btn.r{background:var(--red);border-color:var(--red);color:#fff}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-#loader{position:fixed;inset:0;z-index:50;background:#8fd8ff;display:grid;place-items:center;overflow:hidden;transition:opacity .5s}
-#loader.gone{opacity:0;pointer-events:none}
-#loader .ground{position:absolute;left:0;right:0;bottom:0;height:34%;background:#5a5a6e;border-top:6px solid var(--ink)}
-#loader .ground::before{content:"";position:absolute;left:0;right:0;top:0;height:16px;background:repeating-linear-gradient(90deg,#ff4b4b 0 40px,#fff 40px 80px);border-bottom:4px solid var(--ink)}
-.ld{position:relative;z-index:2;text-align:center;display:grid;justify-items:center;gap:14px;padding:16px;margin-top:-6vh}
-.ld h1{font-size:clamp(34px,7vw,64px);color:#fff;-webkit-text-stroke:2px var(--ink);text-shadow:0 5px 0 var(--ink)}
-.ld p{margin:0;font-weight:900;font-size:17px}
-.tyrewrap{position:relative;width:200px;height:200px;margin-top:8px}
-#tyre{width:200px;height:200px;animation:spin .22s linear infinite;filter:drop-shadow(0 6px 0 rgba(27,27,47,.35))}
+#shutter{position:fixed;inset:0;z-index:60;background:repeating-linear-gradient(180deg,#9aa1ad 0 30px,#7b828e 30px 33px,#b8bec8 33px 35px,#8d94a0 35px 36px);transition:transform .8s cubic-bezier(.75,0,.25,1);box-shadow:0 10px 40px rgba(0,0,0,.6);cursor:pointer}
+#shutter::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(#1a2550,#0c1433);border-top:3px solid var(--red)}
+#shutter b{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:1;font:italic 900 22px "Titillium Web";letter-spacing:4px;color:#fff;white-space:nowrap}
+#shutter b i{color:var(--yel);font-style:inherit}
+#shutter.up{transform:translateY(-105%)}
+#garage{position:fixed;inset:0;transition:filter .5s}
+#garage.dark{filter:brightness(.25)}
+#scene{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;transition:width .55s cubic-bezier(.6,0,.2,1),height .55s cubic-bezier(.6,0,.2,1)}
+@media (min-width:821px){#garage.pan #scene{width:calc(100% - 440px)}}
+@media (max-width:820px){#garage.pan #scene{height:44%}}
+.part{cursor:pointer}
+.part .hl{opacity:0;transition:opacity .2s}
+.part:hover .hl,.part:focus .hl{opacity:1}
+/* idle animation */
+#upper{animation:breathe 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes breathe{50%{transform:translateY(-2.5px)}}
+#head{transform-box:fill-box;transform-origin:50% 95%;animation:look 7s ease-in-out infinite}
+@keyframes look{0%,40%,100%{transform:rotate(0)}50%,70%{transform:rotate(-5deg)}80%{transform:rotate(3deg)}}
+#arm{transform-box:fill-box;transform-origin:45% 8%;transition:transform .6s cubic-bezier(.5,1.6,.5,1)}
+#fore{transform-box:fill-box;transform-origin:85% 20%}
+.act #arm{transform:rotate(-155deg)}
+.act #fore{animation:wave .45s .55s ease-in-out infinite alternate}
+@keyframes wave{from{transform:rotate(-25deg)}to{transform:rotate(20deg)}}
+.act #head{animation:none;transform:rotate(6deg);transition:transform .4s}
+.bars rect{transform-box:fill-box;transform-origin:0 50%;animation:bar 2.4s ease-in-out infinite alternate}
+.bars rect:nth-child(2){animation-delay:-.8s}.bars rect:nth-child(3){animation-delay:-1.5s}.bars rect:nth-child(4){animation-delay:-.3s}
+@keyframes bar{from{transform:scaleX(.35)}to{transform:scaleX(1)}}
+.scan{animation:scan 3s linear infinite}
+@keyframes scan{from{transform:translateY(0)}to{transform:translateY(96px)}}
+.cone{animation:flick 6s ease-in-out infinite}
+@keyframes flick{50%{opacity:.75}}
+#rain{animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+/* car focus actions */
+#carMove{transition:transform 1s cubic-bezier(.4,0,.2,1)}
+.spin{transform-box:fill-box;transform-origin:center}
+[data-f=bihar] #carMove{transform:translateX(-46px)}
+[data-f=bihar] .spin,[data-f=numbers] .spin{animation:spin .55s linear infinite}
+[data-f=bihar] .spin{animation-iteration-count:2}
 @keyframes spin{to{transform:rotate(360deg)}}
-.puff{position:absolute;bottom:8px;width:70px;height:70px;border-radius:50%;background:#fff;border:3px solid var(--ink);opacity:0;animation:puff 1.4s ease-out infinite}
-@keyframes puff{0%{transform:translate(0,0) scale(.3);opacity:.95}100%{transform:translate(var(--dx),-120px) scale(1.7);opacity:0}}
-.rev{width:min(420px,80vw);height:26px;border:3px solid var(--ink);border-radius:13px;background:#fff;overflow:hidden;box-shadow:0 4px 0 var(--ink)}
-.rev i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5ec45e 0 55%,#ffd23f 55% 80%,#ff4b4b 80%);background-size:min(420px,80vw) 100%}
-.lights{display:flex;gap:10px;background:var(--ink);padding:10px 14px;border-radius:16px}
-.lights b{width:34px;height:34px;border-radius:50%;background:#3a3a52;border:3px solid #000}
-.lights b.on{background:#ff2b2b;box-shadow:0 0 18px #ff2b2b}
-#skipL{position:absolute;top:16px;right:16px;z-index:3}
+[data-f=numbers] #carMove{animation:bounce .5s ease-in-out 3}
+@keyframes bounce{50%{transform:translateY(-6px)}}
+#drs{transform-box:fill-box;transform-origin:0 50%;transition:transform .5s .35s cubic-bezier(.5,1.6,.5,1)}
+[data-f=mako] #drs{transform:translate(-2px,-8px) rotate(-12deg)}
+#flow{opacity:0;transition:opacity .4s}
+[data-f=tpf] #flow{opacity:1}
+#flow path{stroke-dasharray:22 16;animation:flow .7s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-38}}
+#exh,#haze{opacity:0;transition:opacity .3s}
+[data-f=reels] #exh{opacity:1;animation:flame .12s steps(2) infinite}
+@keyframes flame{50%{opacity:.6}}
+[data-f=reels] #haze{opacity:.7}
+#haze path{animation:haze 1.1s ease-in-out infinite alternate}
+@keyframes haze{to{transform:translateX(6px)}}
+#sw{transition:fill .3s}
+[data-f=contact] #sw{fill:#3dff8b}
+#shine{stroke-dasharray:30 400;stroke-dashoffset:430;opacity:0}
+[data-f=contact] #shine{opacity:1;animation:shine 1.2s ease-in-out infinite}
+@keyframes shine{to{stroke-dashoffset:0}}
+/* overlay ui */
+#gtop{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none}
+#gtop>*{pointer-events:auto}
+.tag{background:rgba(12,20,51,.72);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.15);border-left:4px solid var(--red);border-radius:10px;padding:6px 14px;line-height:1.15}
+.tag h1{font-size:clamp(18px,2.4vw,24px);font-style:italic}
+.tag small{color:var(--mut);font-weight:600;font-size:13px}
+#gbot{position:absolute;left:0;right:0;bottom:14px;display:grid;justify-items:center;gap:8px;padding:0 12px;pointer-events:none;transition:opacity .3s}
+#gbot>*{pointer-events:auto}
+#garage.pan #gbot,#garage.pan #pins{opacity:0;pointer-events:none}
+#garage.pan #gbot>*{pointer-events:none}
+#race{font:italic 900 clamp(20px,3vw,26px) "Titillium Web";letter-spacing:2px;padding:10px 40px;border-radius:12px;background:var(--red);color:#fff;border:0;box-shadow:0 6px 24px rgba(226,17,47,.45);text-transform:uppercase}
+#race:hover{filter:brightness(1.1)}
+#ghint{color:var(--mut);font-weight:600;font-size:14px;text-align:center;background:rgba(5,7,15,.55);border-radius:8px;padding:3px 12px}
+#pins{position:absolute;inset:0;pointer-events:none;transition:opacity .3s}
+.pin{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:7px;pointer-events:auto;background:none;border:0;padding:0;color:#fff}
+.pin i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--yel);color:var(--ink);font:900 20px/30px "Titillium Web";font-style:normal;text-align:center;box-shadow:0 0 0 0 rgba(255,201,6,.7);animation:ping 1.8s ease-out infinite}
+@keyframes ping{70%{box-shadow:0 0 0 12px rgba(255,201,6,0)}100%{box-shadow:0 0 0 0 rgba(255,201,6,0)}}
+.pin span{background:rgba(5,7,15,.82);border:1px solid rgba(255,255,255,.18);border-radius:7px;padding:2px 9px;font-weight:700;font-size:14px;white-space:nowrap}
+.pin:hover i{background:#fff}
+.pin.l{flex-direction:row-reverse}
+em.sm{display:none}.pin em{font-style:normal}
+@media (max-width:600px){em.lg{display:none}em.sm{display:inline}.pin span{font-size:12px;padding:1px 6px}.pin i{width:26px;height:26px;line-height:26px;font-size:18px}}
 </style>
-<div id="loader" role="dialog" aria-label="Loading">
-  <div class="ground"></div>
-  <button class="btn white" id="skipL">Skip intro</button>
-  <div class="ld">
-    <h1>Manhit Kohli</h1>
-    <p>Brand Manager · Portfolio Grand Prix</p>
-    <div class="tyrewrap">
-      <span class="puff" style="left:-50px;--dx:-60px;animation-delay:0s"></span>
-      <span class="puff" style="left:-30px;--dx:-90px;animation-delay:.35s"></span>
-      <span class="puff" style="left:-60px;--dx:-40px;animation-delay:.7s"></span>
-      <span class="puff" style="left:-20px;--dx:-110px;animation-delay:1.05s"></span>
-      <svg id="tyre" viewBox="0 0 200 200" aria-hidden="true">
-        <circle cx="100" cy="100" r="92" fill="#222" stroke="#1b1b2f" stroke-width="6"/>
-        <circle cx="100" cy="100" r="84" fill="none" stroke="#444" stroke-width="10" stroke-dasharray="14 10"/>
-        <circle cx="100" cy="100" r="60" fill="#ffd23f" stroke="#1b1b2f" stroke-width="6"/>
-        <circle cx="100" cy="100" r="50" fill="none" stroke="#ff4d2e" stroke-width="6"/>
-        <g stroke="#1b1b2f" stroke-width="9" stroke-linecap="round"><line x1="100" y1="56" x2="100" y2="144"/><line x1="56" y1="100" x2="144" y2="100"/><line x1="69" y1="69" x2="131" y2="131"/><line x1="131" y1="69" x2="69" y2="131"/></g>
-        <circle cx="100" cy="100" r="16" fill="#fff" stroke="#1b1b2f" stroke-width="6"/>
-      </svg>
-    </div>
-    <div class="rev" aria-hidden="true"><i id="revbar"></i></div>
-    <p id="ldtxt">Warming up the tyres… 0%</p>
-    <div class="lights" id="lights" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></div>
-  </div>
+<div id="shutter" aria-hidden="true"><b>MK <i>RACING</i> · GARAGE</b></div>
+<div id="garage" class="dark">
+<svg id="scene" viewBox="0 0 1600 820" preserveAspectRatio="xMidYMid meet" aria-label="Team garage with a seated driver and a race car. Each part opens a section.">
+ <defs>
+  <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070c22"/><stop offset="1" stop-color="#16224d"/></linearGradient>
+  <linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d7486"/><stop offset=".25" stop-color="#a9afbd"/><stop offset="1" stop-color="#5c6374"/></linearGradient>
+  <linearGradient id="bodyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d55a3"/><stop offset=".35" stop-color="#1f3170"/><stop offset="1" stop-color="#0a1230"/></linearGradient>
+  <linearGradient id="suitG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34498f"/><stop offset=".6" stop-color="#1a2a62"/><stop offset="1" stop-color="#0d1638"/></linearGradient>
+  <linearGradient id="helmG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a63b8"/><stop offset=".55" stop-color="#1c2c68"/><stop offset="1" stop-color="#0b1233"/></linearGradient>
+  <linearGradient id="visorG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1a1f4a"/><stop offset=".45" stop-color="#6c3aa8"/><stop offset=".75" stop-color="#e2672b"/><stop offset="1" stop-color="#ffc906"/></linearGradient>
+  <linearGradient id="haloG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b7284"/><stop offset="1" stop-color="#1c1f28"/></linearGradient>
+  <linearGradient id="chromeG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5b6170"/><stop offset=".5" stop-color="#d9dde5"/><stop offset="1" stop-color="#5b6170"/></linearGradient>
+  <radialGradient id="tyreG"><stop offset=".55" stop-color="#2c2d33"/><stop offset="1" stop-color="#0a0a0d"/></radialGradient>
+  <radialGradient id="rimG"><stop offset="0" stop-color="#3d414c"/><stop offset="1" stop-color="#0f1015"/></radialGradient>
+  <linearGradient id="coneG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8" stop-opacity=".32"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></linearGradient>
+  <linearGradient id="screenG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1f4a"/><stop offset="1" stop-color="#060b1d"/></linearGradient>
+  <linearGradient id="reflM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <mask id="reflMask" maskContentUnits="userSpaceOnUse"><rect id="reflMR" x="-500" y="720" width="2600" height="300" fill="url(#reflM)"/></mask>
+  <pattern id="cf" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#141519"/><rect width="4" height="4" fill="#24262e"/><rect x="4" y="4" width="4" height="4" fill="#24262e"/></pattern>
+  <filter id="blur8"><feGaussianBlur stdDeviation="8"/></filter>
+  <filter id="blur3"><feGaussianBlur stdDeviation="3"/></filter>
+  <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ </defs>
+ <!-- wall -->
+ <rect x="-3000" y="-3000" width="7600" height="3580" fill="url(#wallG)"/>
+ <g stroke="#ffffff" stroke-opacity=".05" stroke-width="3"><line x1="160" y1="40" x2="160" y2="580"/><line x1="480" y1="40" x2="480" y2="580"/><line x1="800" y1="40" x2="800" y2="580"/><line x1="1120" y1="40" x2="1120" y2="580"/><line x1="1440" y1="40" x2="1440" y2="580"/></g>
+ <!-- team graphic -->
+ <g opacity=".95">
+  <path d="M560 330 L1500 250 L1500 282 L560 350 Z" fill="#e2112f"/>
+  <path d="M600 360 L1500 296 L1500 312 L600 372 Z" fill="#ffc906"/>
+  <text id="btxt" x="1030" y="245" text-anchor="middle" font-family="Titillium Web" font-style="italic" font-weight="900" font-size="92" fill="#fff" letter-spacing="6">MK RACING</text>
+  <text x="1030" y="410" text-anchor="middle" font-family="Titillium Web" font-weight="700" font-size="22" fill="#a9b2cc" letter-spacing="10">PORTFOLIO · GARAGE 01</text>
+ </g>
+ <!-- gantry & monitors -->
+ <rect x="-3000" y="0" width="7600" height="26" fill="#1d2232"/><rect x="-3000" y="26" width="7600" height="4" fill="#e2112f"/>
+ <g id="mons">
+  <g transform="translate(250 30)"><line x1="40" y1="0" x2="40" y2="26" stroke="#2a3042" stroke-width="6"/><line x1="200" y1="0" x2="200" y2="26" stroke="#2a3042" stroke-width="6"/><rect x="0" y="26" width="240" height="130" rx="8" fill="#0a0c14"/><rect x="8" y="34" width="224" height="114" rx="4" fill="url(#screenG)"/>
+   <text x="18" y="58" font-family="Titillium Web" font-weight="700" font-size="15" fill="#ffc906">LIVE TIMING</text><text x="222" y="58" text-anchor="end" font-family="Titillium Web" font-weight="700" font-size="15" fill="#3dff8b">1:31.482</text>
+   <g class="bars"><rect x="18" y="72" width="190" height="10" fill="#e2112f"/><rect x="18" y="90" width="160" height="10" fill="#4a7bff"/><rect x="18" y="108" width="175" height="10" fill="#ffc906"/><rect x="18" y="126" width="120" height="10" fill="#3dff8b"/></g></g>
+  <g transform="translate(1250 30)"><line x1="40" y1="0" x2="40" y2="26" stroke="#2a3042" stroke-width="6"/><line x1="200" y1="0" x2="200" y2="26" stroke="#2a3042" stroke-width="6"/><rect x="0" y="26" width="240" height="130" rx="8" fill="#0a0c14"/><rect x="8" y="34" width="224" height="114" rx="4" fill="url(#screenG)"/>
+   <text x="18" y="58" font-family="Titillium Web" font-weight="700" font-size="15" fill="#ffc906">TELEMETRY</text>
+   <polyline points="18,130 40,110 62,118 84,88 106,96 128,70 150,84 172,64 194,76 222,60" fill="none" stroke="#3dff8b" stroke-width="3"/>
+   <rect class="scan" x="8" y="34" width="224" height="18" fill="#ffffff" opacity=".05"/></g>
+ </g>
+ <!-- pit board: contact -->
+ <g class="part" data-p="contact" id="board" tabindex="0" role="button" aria-label="Pit board: Contact">
+  <line x1="120" y1="30" x2="120" y2="150" stroke="url(#chromeG)" stroke-width="10"/>
+  <rect x="30" y="150" width="180" height="190" rx="6" fill="#c4c9d3"/><rect x="38" y="158" width="164" height="174" rx="3" fill="#0a0c14"/>
+  <g font-family="Titillium Web" font-weight="900" text-anchor="middle"><text x="120" y="208" font-size="44" fill="#ffc906">P1</text><text x="120" y="252" font-size="28" fill="#fff">BOX BOX</text><text x="120" y="290" font-size="22" fill="#3dff8b">+0.000</text><text x="120" y="320" font-size="16" fill="#a9b2cc">CALL ME</text></g>
+  <rect class="hl" x="30" y="150" width="180" height="190" rx="6" fill="none" stroke="#ffc906" stroke-width="4"/>
+ </g>
+ <!-- tyre rack -->
+ <g>
+  <rect x="1500" y="380" width="160" height="200" fill="#11172e"/>
+  <g><rect x="1510" y="520" width="140" height="58" rx="18" fill="#1a2a62"/><rect x="1510" y="460" width="140" height="58" rx="18" fill="#1a2a62"/><rect x="1510" y="400" width="140" height="58" rx="18" fill="#1a2a62"/></g>
+  <g fill="#e2112f"><rect x="1510" y="544" width="140" height="8"/><rect x="1510" y="484" width="140" height="8"/><rect x="1510" y="424" width="140" height="8"/></g>
+ </g>
+ <!-- floor -->
+ <rect id="fl1" x="-3000" y="580" width="7600" height="3000" fill="url(#floorG)"/>
+ <rect id="fl2" x="-3000" y="580" width="7600" height="5" fill="#ffc906"/>
+ <g id="flines" stroke="#ffffff" stroke-opacity=".35" stroke-width="5"><line x1="420" y1="820" x2="520" y2="600"/><line x1="1560" y1="820" x2="1440" y2="600"/></g>
+ <!-- light cones -->
+ <g id="cones"><polygon class="cone" points="560,30 600,30 820,760 260,760" fill="url(#coneG)"/><polygon class="cone" points="1080,30 1120,30 1400,760 800,760" fill="url(#coneG)" style="animation-delay:-3s"/></g>
+ <!-- reflection & shadow -->
+ <use id="refl" href="#carG" transform="translate(0 1434) scale(1 -1)" opacity=".16" mask="url(#reflMask)"/>
+ <ellipse id="cshadow" cx="980" cy="718" rx="500" ry="20" fill="#000" opacity=".55" filter="url(#blur8)"/>
+
+ <!-- DRIVER -->
+ <g id="drv" class="part" data-p="about" tabindex="0" role="button" aria-label="Driver: About Manhit">
+  <ellipse cx="280" cy="768" rx="150" ry="14" fill="#000" opacity=".45" filter="url(#blur3)"/>
+  <!-- chair -->
+  <g stroke="url(#chromeG)" stroke-width="9" stroke-linecap="round"><line x1="215" y1="612" x2="198" y2="765"/><line x1="345" y1="612" x2="362" y2="765"/><line x1="205" y1="700" x2="355" y2="700"/></g>
+  <rect x="205" y="462" width="150" height="120" rx="16" fill="#0f1220"/><rect x="215" y="472" width="130" height="10" rx="4" fill="#e2112f"/>
+  <rect x="192" y="596" width="176" height="24" rx="10" fill="#0f1220"/>
+  <!-- legs -->
+  <path d="M222 592 L338 592 Q352 612 338 642 L222 642 Q208 616 222 592 Z" fill="url(#suitG)"/>
+  <rect x="226" y="628" width="46" height="118" rx="20" fill="url(#suitG)"/><rect x="288" y="628" width="46" height="118" rx="20" fill="url(#suitG)"/>
+  <rect x="232" y="660" width="34" height="8" rx="3" fill="#e2112f"/><rect x="294" y="660" width="34" height="8" rx="3" fill="#e2112f"/>
+  <path d="M220 740 Q250 732 282 744 L282 764 L220 764 Z" fill="#0b0b10"/><path d="M282 740 Q312 732 344 744 L344 764 L282 764 Z" fill="#0b0b10"/>
+  <rect x="220" y="760" width="62" height="5" fill="#e2112f"/><rect x="282" y="760" width="62" height="5" fill="#e2112f"/>
+  <g id="upper">
+   <!-- left arm -->
+   <path d="M216 490 Q190 548 226 600" fill="none" stroke="#0d1638" stroke-width="34" stroke-linecap="round"/><path d="M216 490 Q190 548 226 600" fill="none" stroke="url(#suitG)" stroke-width="30" stroke-linecap="round"/>
+   <circle cx="230" cy="604" r="15" fill="#2b2d36"/>
+   <!-- torso -->
+   <path d="M206 480 Q280 452 354 480 L344 606 L216 606 Z" fill="url(#suitG)"/>
+   <path d="M206 480 L216 606 L232 606 L224 486 Z" fill="#e2112f"/><path d="M354 480 L344 606 L328 606 L336 486 Z" fill="#e2112f"/>
+   <path d="M250 466 Q280 458 310 466" fill="none" stroke="#ffc906" stroke-width="6"/>
+   <line x1="280" y1="470" x2="280" y2="594" stroke="#0a1230" stroke-width="3"/>
+   <rect x="292" y="500" width="40" height="22" rx="4" fill="#fff"/><text x="312" y="516" text-anchor="middle" font-family="Titillium Web" font-weight="900" font-style="italic" font-size="14" fill="#16224d">MK</text>
+   <rect x="232" y="530" width="34" height="8" rx="3" fill="#ffc906"/>
+   <rect x="216" y="592" width="128" height="12" rx="4" fill="#0b0b10"/>
+   <!-- right arm (waves) -->
+   <g id="arm">
+    <path d="M346 490 Q378 542 366 578" fill="none" stroke="#0d1638" stroke-width="34" stroke-linecap="round"/><path d="M346 490 Q378 542 366 578" fill="none" stroke="url(#suitG)" stroke-width="30" stroke-linecap="round"/>
+    <g id="fore"><path d="M366 578 Q352 602 326 606" fill="none" stroke="#0d1638" stroke-width="30" stroke-linecap="round"/><path d="M366 578 Q352 602 326 606" fill="none" stroke="#e2112f" stroke-width="26" stroke-linecap="round"/><circle cx="322" cy="606" r="16" fill="#2b2d36"/></g>
+   </g>
+   <!-- neck & helmet -->
+   <path d="M244 470 Q280 482 316 470 L312 452 L248 452 Z" fill="#0b0b10"/>
+   <g id="head">
+    <circle cx="280" cy="412" r="56" fill="url(#helmG)"/>
+    <path d="M226 400 Q280 352 334 400 L334 392 Q280 340 226 392 Z" fill="#e2112f"/>
+    <path d="M232 386 Q280 346 328 386" fill="none" stroke="#ffc906" stroke-width="5"/>
+    <path d="M232 410 Q280 392 328 410 L324 440 Q280 428 236 440 Z" fill="url(#visorG)"/>
+    <path d="M246 412 Q262 404 282 403" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>
+    <path d="M238 446 Q280 470 322 446 L318 462 Q280 478 242 462 Z" fill="#0d1638"/>
+    <ellipse cx="258" cy="378" rx="18" ry="8" fill="#fff" opacity=".22" transform="rotate(-25 258 378)"/>
+   </g>
+  </g>
+  <rect class="hl" x="180" y="340" width="200" height="440" rx="20" fill="none" stroke="#ffc906" stroke-width="3" stroke-dasharray="10 8"/>
+ </g>
+
+ <!-- CAR -->
+ <g id="carG" transform="translate(480 430)"><g id="carMove">
+  <path d="M130 256 L905 256 L965 242 L965 268 L120 272 Z" fill="url(#cf)" stroke="#04060d" stroke-width="2"/>
+  <g stroke="#0d0f16" stroke-width="6" stroke-linecap="round"><line x1="215" y1="222" x2="340" y2="184"/><line x1="215" y1="222" x2="340" y2="208"/><line x1="800" y1="215" x2="690" y2="176"/><line x1="800" y1="215" x2="690" y2="204"/></g>
+  <!-- monocoque & nose -->
+  <path d="M90 216 C120 198 185 188 262 180 L360 164 L572 144 L572 228 L105 230 Z" fill="url(#bodyG)" stroke="#04060d" stroke-width="2"/>
+  <path d="M90 216 C100 208 115 203 138 199 L142 228 L105 230 Z" fill="#ffc906"/>
+  <path d="M142 213 C200 203 280 195 362 182 L362 193 C280 205 200 214 142 223 Z" fill="#e2112f"/>
+  <path d="M150 200 C220 190 300 180 420 160" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="5"/>
+  <text x="248" y="222" font-family="Titillium Web" font-weight="900" font-style="italic" font-size="22" fill="#fff">MK</text>
+  <!-- cockpit: contact -->
+  <g id="ck" class="part" data-p="contact" tabindex="0" role="button" aria-label="Cockpit: Contact">
+   <path d="M420 154 Q475 136 548 144 L548 158 Q475 150 420 164 Z" fill="#04060d"/>
+   <rect x="440" y="128" width="30" height="22" rx="6" fill="#1a1c24"/><rect id="sw" x="446" y="133" width="18" height="9" rx="2" fill="#24405a"/>
+   <path d="M395 156 Q430 94 520 98 Q555 102 556 148" fill="none" stroke="#04060d" stroke-width="16" stroke-linecap="round"/>
+   <path d="M395 156 Q430 94 520 98 Q555 102 556 148" fill="none" stroke="url(#haloG)" stroke-width="11" stroke-linecap="round"/>
+   <path id="shine" d="M395 156 Q430 94 520 98 Q555 102 556 148" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+   <line x1="390" y1="160" x2="376" y2="136" stroke="#0d0f16" stroke-width="5"/><rect x="354" y="120" width="34" height="18" rx="7" fill="url(#bodyG)" stroke="#04060d" stroke-width="2"/>
+   <rect class="hl" x="345" y="85" width="220" height="85" rx="12" fill="none" stroke="#ffc906" stroke-width="3" stroke-dasharray="8 6"/>
+  </g>
+  <!-- engine cover: reels -->
+  <g class="part" data-p="reels" tabindex="0" role="button" aria-label="Engine cover: The Reels Wall">
+   <path d="M565 148 L585 80 Q612 66 640 82 L700 130 Q800 140 892 174 L892 216 L565 220 Z" fill="url(#bodyG)" stroke="#04060d" stroke-width="2"/>
+   <ellipse cx="606" cy="98" rx="12" ry="16" fill="#04060d"/>
+   <rect x="586" y="66" width="34" height="9" rx="3" fill="#ffc906"/>
+   <path d="M650 94 L882 162 L882 174 L660 122 Z" fill="url(#bodyG)" stroke="#e2112f" stroke-width="3"/>
+   <path d="M600 204 Q700 152 886 188 L886 204 Q700 172 600 216 Z" fill="#e2112f"/>
+   <path d="M610 212 Q700 176 880 208" fill="none" stroke="#ffc906" stroke-width="4"/>
+   <text x="760" y="170" text-anchor="middle" font-family="Titillium Web" font-weight="900" font-style="italic" font-size="30" fill="#fff">MK</text>
+   <rect class="hl" x="560" y="60" width="340" height="165" rx="12" fill="none" stroke="#ffc906" stroke-width="3" stroke-dasharray="8 6"/>
+  </g>
+  <!-- sidepod: TPF -->
+  <g class="part" data-p="tpf" tabindex="0" role="button" aria-label="Sidepod: The Pink Falcon">
+   <path d="M462 232 L462 180 Q472 162 515 160 L700 166 Q772 178 802 208 L802 234 Z" fill="url(#bodyG)" stroke="#04060d" stroke-width="2"/>
+   <path d="M470 177 L515 168 L515 208 L470 214 Z" fill="#04060d"/>
+   <path d="M520 214 Q650 188 796 222 L796 232 Q650 202 520 226 Z" fill="#e2112f"/>
+   <path d="M530 196 Q640 182 760 198" fill="none" stroke="#ffc906" stroke-width="4"/>
+   <g id="flow" fill="none" stroke="#bfe6ff" stroke-width="3" stroke-linecap="round"><path d="M380 180 Q470 172 520 178 Q650 176 800 200"/><path d="M380 196 Q470 190 520 194 Q650 196 800 214"/><path d="M380 212 Q470 206 520 210 Q650 212 800 226"/></g>
+   <rect class="hl" x="455" y="150" width="355" height="92" rx="12" fill="none" stroke="#ffc906" stroke-width="3" stroke-dasharray="8 6"/>
+  </g>
+  <!-- wheels: numbers -->
+  <g class="part" data-p="numbers" tabindex="0" role="button" aria-label="Tyres: My numbers and skills">
+   <g transform="translate(800 215)"><circle r="74" fill="url(#tyreG)" stroke="#04060d" stroke-width="2"/><g class="spin"><circle r="60" fill="none" stroke="#e2112f" stroke-width="5"/><path d="M-50 -30 A58 58 0 0 1 -30 -50 M50 30 A58 58 0 0 1 30 50" fill="none" stroke="#fff" stroke-width="4"/><circle r="44" fill="url(#rimG)"/><path d="M-40 0 H40 M0 -40 V40 M-28 -28 L28 28 M28 -28 L-28 28" stroke="#30333d" stroke-width="7"/></g><circle r="22" fill="#13151c" stroke="#e2112f" stroke-width="3"/><circle r="7" fill="#ffc906"/></g>
+   <g transform="translate(215 222)"><circle r="66" fill="url(#tyreG)" stroke="#04060d" stroke-width="2"/><g class="spin"><circle r="53" fill="none" stroke="#e2112f" stroke-width="5"/><path d="M-44 -27 A51 51 0 0 1 -27 -44 M44 27 A51 51 0 0 1 27 44" fill="none" stroke="#fff" stroke-width="4"/><circle r="39" fill="url(#rimG)"/><path d="M-35 0 H35 M0 -35 V35 M-25 -25 L25 25 M25 -25 L-25 25" stroke="#30333d" stroke-width="6"/></g><circle r="19" fill="#13151c" stroke="#e2112f" stroke-width="3"/><circle r="6" fill="#ffc906"/></g>
+   <circle class="hl" cx="800" cy="215" r="80" fill="none" stroke="#ffc906" stroke-width="3" stroke-dasharray="8 6"/><circle class="hl" cx="215" cy="222" r="72" fill="none" stroke="#ffc906" stroke-width="3" stroke-dasharray="8 6"/>
+  </g>
+  <!-- exhaust & haze -->
+  <circle id="exh" cx="896" cy="196" r="12" fill="#ff9a2a" filter="url(#glow)"/>
+  <g id="haze" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="3"><path d="M900 180 Q915 160 905 140 Q895 120 910 100"/><path d="M915 185 Q930 165 920 145 Q910 125 925 105"/></g>
+  <rect id="rain" x="958" y="228" width="10" height="7" rx="2" fill="#ff2b2b"/>
+  <!-- rear wing: mako -->
+  <g class="part" data-p="mako" tabindex="0" role="button" aria-label="Rear wing: Mako Marketing">
+   <rect x="884" y="110" width="14" height="112" rx="3" fill="#1a1c24"/>
+   <path d="M905 40 L985 40 L985 212 L905 212 Z" fill="url(#bodyG)" stroke="#04060d" stroke-width="2"/>
+   <path d="M905 150 L985 110 L985 132 L905 172 Z" fill="#e2112f"/><path d="M905 176 L985 136 L985 144 L905 184 Z" fill="#ffc906"/>
+   <rect x="856" y="52" width="140" height="24" rx="5" fill="url(#cf)" stroke="#04060d" stroke-width="2"/>
+   <g id="drs"><rect x="860" y="80" width="132" height="16" rx="5" fill="url(#cf)" stroke="#04060d" stroke-width="2"/><rect x="860" y="80" width="132" height="4" fill="#e2112f"/></g>
+   <text x="945" y="78" text-anchor="middle" font-family="Titillium Web" font-weight="900" font-style="italic" font-size="14" fill="#fff" transform="translate(0 -4)">MK</text>
+   <rect class="hl" x="848" y="30" width="148" height="192" rx="10" fill="none" stroke="#ffc906" stroke-width="3" stroke-dasharray="8 6"/>
+  </g>
+  <!-- front wing: bihar -->
+  <g class="part" data-p="bihar" tabindex="0" role="button" aria-label="Front wing: Bihar State Olympics">
+   <path d="M0 198 L70 198 L82 272 L6 272 Z" fill="url(#bodyG)" stroke="#04060d" stroke-width="2"/>
+   <path d="M4 232 L76 222 L78 236 L6 246 Z" fill="#e2112f"/>
+   <path d="M20 256 L172 244 L172 266 L20 274 Z" fill="url(#cf)" stroke="#04060d" stroke-width="2"/>
+   <path d="M28 236 L166 224 L166 238 L28 248 Z" fill="url(#cf)" stroke="#04060d" stroke-width="2"/>
+   <path d="M36 218 L152 208 L152 220 L36 228 Z" fill="#ffc906" stroke="#04060d" stroke-width="2"/>
+   <rect class="hl" x="-8" y="190" width="190" height="92" rx="10" fill="none" stroke="#ffc906" stroke-width="3" stroke-dasharray="8 6"/>
+  </g>
+ </g></g>
+</svg>
+<div id="pins"></div>
+<div id="gtop">
+  <div class="tag"><h1>Manhit Kohli</h1><small>Brand Manager · Jaipur</small></div>
+  <button class="btn" id="gall">All projects</button>
+</div>
+<div id="gbot">
+  <div id="ghint">Pick the driver or any part of the car</div>
+  <button id="race">Race 🏁</button>
+</div>
 </div>
 
 <style>
-#game{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
-.hud{position:fixed;z-index:10;pointer-events:none}
-.hud>*{pointer-events:auto}
-#top{top:12px;left:12px;right:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.tag{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:6px 12px;box-shadow:0 4px 0 var(--ink);line-height:1.15}
-.tag h2{font-size:17px}
-.tag small{font-weight:800;font-size:13px}
-#track{flex:1 1 260px;position:relative;height:44px;background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:0 4px 0 var(--ink)}
-#track .line{position:absolute;left:18px;right:18px;top:50%;height:6px;margin-top:-3px;background:repeating-linear-gradient(90deg,var(--ink) 0 8px,transparent 8px 14px);border-radius:3px}
-#track .flag{position:absolute;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:3px solid var(--ink);background:var(--yel);font:900 12px Nunito;display:grid;place-items:center;padding:0}
-#track .flag.fin{background:#fff;background-image:conic-gradient(#1b1b2f 25%,#fff 0 50%,#1b1b2f 0 75%,#fff 0);background-size:10px 10px}
-#track .me{position:absolute;top:50%;width:22px;height:14px;margin:-7px 0 0 -11px;background:var(--red);border:3px solid var(--ink);border-radius:5px;pointer-events:none;transition:left .1s linear}
-#speedo{left:12px;bottom:12px;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:8px 14px;box-shadow:0 4px 0 var(--ink);text-align:center;min-width:120px}
-#speedo .bung{font-size:30px}
-#speedo small{font-weight:900;font-size:13px}
-#prompt{left:50%;top:max(84px,24%);transform:translateX(-50%);display:none;text-align:center;background:var(--yel);border:3px solid var(--ink);border-radius:16px;padding:10px 18px;box-shadow:0 5px 0 var(--ink);max-width:calc(100vw - 32px);animation:bob .9s ease-in-out infinite alternate}
-#prompt.show{display:block}
-#prompt .bung{font-size:20px;display:block}
-@keyframes bob{to{transform:translateX(-50%) translateY(-6px)}}
-#hint{left:50%;top:42%;transform:translateX(-50%);background:rgba(27,27,47,.85);color:#fff;border-radius:16px;padding:12px 18px;text-align:center;font-weight:800;max-width:calc(100vw - 32px);transition:opacity .6s}
-#hint.hide{opacity:0}
-#hint kbd{background:#fff;color:var(--ink);border-radius:6px;padding:0 6px;font:900 14px Nunito}
-#pedals{right:12px;bottom:12px;display:none;gap:10px}
-.coarse #pedals{display:flex;left:12px;justify-content:space-between;pointer-events:none}.coarse #pedals .pedal{pointer-events:auto;width:76px;height:76px}.coarse #speedo{display:none}
-.pedal{width:84px;height:84px;border-radius:20px;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);font:400 15px Bungee;touch-action:none;user-select:none;-webkit-user-select:none}
-.pedal.gas{background:#5ec45e}.pedal.brk{background:#ff6b5a}
-.pedal.down{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
-</style>
-<canvas id="game" aria-label="Race track. Drive with arrow keys or scroll to reach pit stops."></canvas>
-<div class="hud" id="top">
-  <div class="tag"><h2>Manhit Kohli</h2><small>Brand Manager · Jaipur</small></div>
-  <div id="track" aria-label="Track map: jump to a pit stop"><div class="line"></div><div class="me" id="me"></div></div>
-  <button class="btn" id="skip">Skip to pit lane</button>
-</div>
-<div class="hud" id="speedo"><div class="bung" id="kmh">0</div><small>KM/H</small></div>
-<div class="hud" id="prompt" role="button" tabindex="0"><span class="bung" id="ptitle">Pit 1</span><span id="psub">Press Space or tap to pit</span></div>
-<div class="hud" id="hint">Hold <kbd>↑</kbd> or <kbd>W</kbd>, scroll, or press GAS to drive.<br>Pull into each pit garage to see my work.</div>
-<div class="hud" id="pedals"><button class="pedal brk" id="brk">Brake</button><button class="pedal gas" id="gas">Gas</button></div>
-
-<style>
-#panel{position:fixed;inset:0;z-index:30;display:none;place-items:center;padding:16px;background:rgba(27,27,47,.55)}
-#panel.open{display:grid}
-.card{width:min(780px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--paper);border:4px solid var(--ink);border-radius:22px;box-shadow:0 8px 0 var(--ink);animation:pop .25s ease-out}
-@keyframes pop{from{transform:scale(.85) translateY(30px);opacity:0}}
-.card header{padding:18px 22px;border-bottom:4px solid var(--ink);display:flex;justify-content:space-between;gap:12px;align-items:flex-start;position:sticky;top:0;z-index:1}
-.card header small{font-weight:900;font-size:14px;display:block;margin-bottom:4px}
-.card header h2{font-size:clamp(26px,5vw,40px)}
-.card .x{flex:none;width:44px;height:44px;border-radius:12px;border:3px solid var(--ink);background:#fff;font:900 20px Nunito}
-.card .body{padding:18px 22px 22px}
-.card p{margin:0 0 12px;max-width:66ch}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:4px 0 16px}
-.fig{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:10px 12px;box-shadow:0 4px 0 var(--ink)}
-.fig .bung{font-size:28px;display:block;color:var(--red)}
-.fig span{font-weight:800;font-size:14px;line-height:1.25;display:block}
-.card ul{margin:0 0 14px;padding-left:20px}
-.card li{margin-bottom:6px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
-.chips span{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:3px 12px;font-weight:800;font-size:14px}
-.tl{display:grid;gap:8px;margin:0 0 16px}
-.tl div{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:8px 12px}
-.tl b{font:400 15px Bungee;color:var(--red)}
-.reels{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-bottom:8px}
-.reel{aspect-ratio:9/16;border:3px solid var(--ink);border-radius:18px;background:linear-gradient(160deg,#ff7aa2,#ffd23f);display:grid;place-items:center;text-align:center;padding:10px;font-weight:900;box-shadow:0 4px 0 var(--ink)}
-.reel i{font-style:normal;font-size:34px;display:block}
-.tv{border:4px solid var(--ink);border-radius:18px;background:#2b2b44;color:#fff;aspect-ratio:16/9;display:grid;place-items:center;text-align:center;padding:16px;margin-bottom:14px;font-weight:800}
-.note{font-size:13px;opacity:.75;margin:0 0 12px}
-.nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:8px}
+#side{position:fixed;z-index:30;background:rgba(9,14,36,.94);backdrop-filter:blur(10px);border-left:1px solid rgba(255,255,255,.12);overflow:auto;transition:transform .5s cubic-bezier(.6,0,.2,1)}
+@media (min-width:821px){#side{top:0;right:0;bottom:0;width:440px;transform:translateX(102%)}}
+@media (max-width:820px){#side{left:0;right:0;bottom:0;height:56%;border-radius:18px 18px 0 0;border-top:1px solid rgba(255,255,255,.15);transform:translateY(102%)}}
+#side.open{transform:none}
+#side header{position:sticky;top:0;z-index:1;background:linear-gradient(rgba(9,14,36,1),rgba(9,14,36,.92));padding:18px 22px 14px;display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(255,255,255,.1)}
+#side header small{display:block;font-weight:700;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--yel);margin-bottom:4px}
+#side header h2{font-size:clamp(26px,4vw,34px);font-style:italic}
+#side header .bar{display:block;width:54px;height:4px;background:var(--red);margin-top:10px;border-radius:2px}
+#side .x{flex:none;width:44px;height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;font-size:20px}
+#side .body{padding:16px 22px 24px}
+#side p{margin:0 0 12px;color:#d8deec}
+#side p b{color:#fff}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin:4px 0 16px}
+.fig{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-top:3px solid var(--red);border-radius:10px;padding:10px 12px}
+.fig b{font:italic 900 28px "Titillium Web";display:block;color:#fff;line-height:1.1}
+.fig span{font-weight:600;font-size:13px;line-height:1.25;display:block;color:var(--mut)}
+#side ul{margin:0 0 14px;padding-left:18px;color:#d8deec}
+#side li{margin-bottom:6px}
+#side li::marker{color:var(--red)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.pills span{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:2px 12px;font-weight:600;font-size:14px}
+.tl{display:grid;gap:0;margin:0 0 16px;border-left:3px solid var(--red);padding-left:14px}
+.tl div{padding:6px 0;position:relative}
+.tl div::before{content:"";position:absolute;left:-21px;top:13px;width:11px;height:11px;border-radius:50%;background:var(--yel)}
+.tl b{display:block;font:italic 900 15px "Titillium Web";color:var(--yel);letter-spacing:1px}
+.tl span{color:#d8deec}
+.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:8px}
+.reel{aspect-ratio:9/16;border-radius:12px;background:linear-gradient(160deg,#1f3170,#e2112f 140%);border:1px solid rgba(255,255,255,.15);display:grid;place-items:center;text-align:center;font-weight:700;font-size:13px}
+.reel i{font-style:normal;font-size:28px;display:block}
+.tv{border-radius:12px;background:#05070f;border:1px solid rgba(255,255,255,.15);aspect-ratio:16/9;display:grid;place-items:center;text-align:center;padding:16px;margin-bottom:14px;color:var(--mut);font-weight:700}
+.note{font-size:13px;color:var(--mut)!important}
+#side h3{font-size:15px;letter-spacing:3px;text-transform:uppercase;color:var(--yel);margin:6px 0 10px}
+.nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:10px}
 .contact{display:grid;gap:10px;margin-bottom:12px}
-.contact a,.contact div{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:10px 14px;color:var(--ink);text-decoration:none;font-weight:900}
+.contact a,.contact div{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:10px 14px;color:#fff;text-decoration:none;font-weight:700}
+.contact a:hover{border-color:var(--yel)}
 </style>
-<div id="panel" aria-modal="true" role="dialog" aria-labelledby="ptl"><div class="card" id="card"></div></div>
+<aside id="side" aria-labelledby="ptl" aria-hidden="true"></aside>
 
 <style>
-#lane{position:fixed;inset:0;z-index:40;display:none;overflow:auto;background:var(--paper)}
+#lane{position:fixed;inset:0;z-index:40;display:none;overflow:auto;background:var(--navy)}
 #lane.open{display:block}
-.lhead{background:var(--red);border-bottom:5px solid var(--ink);color:#fff;padding:22px 16px 26px;position:relative}
-.lhead::after{content:"";position:absolute;left:0;right:0;bottom:-21px;height:16px;background:repeating-conic-gradient(#1b1b2f 0 25%,#fff 0 50%) 0 0/16px 16px;border-bottom:4px solid var(--ink)}
+.lhead{background:linear-gradient(120deg,#16224d,#0c1433);border-bottom:4px solid var(--red);padding:24px 16px}
 .wrap{max-width:1120px;margin:0 auto}
 .lhead .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
-.lhead h1{font-size:clamp(32px,6vw,52px);-webkit-text-stroke:1.5px var(--ink);text-shadow:0 4px 0 var(--ink)}
-.lhead p{margin:8px 0 0;font-size:18px;font-weight:800;max-width:60ch}
-.lbody{padding:44px 16px 40px}
+.lhead h2{font-size:clamp(32px,6vw,52px);font-style:italic}
+.lhead p{margin:8px 0 0;font-size:18px;color:#d8deec;max-width:60ch}
+.lbody{padding:28px 16px 40px}
 .lbody .figs{margin-bottom:28px}
-.lbody h2{font-size:26px;margin:0 0 14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
-.stop{background:#fff;border:4px solid var(--ink);border-radius:20px;box-shadow:0 6px 0 var(--ink);overflow:hidden;display:flex;flex-direction:column}
-.stop .top{padding:12px 16px;border-bottom:4px solid var(--ink)}
-.stop .top small{font-weight:900}
-.stop .top h3{font-size:22px}
-.stop .mid{padding:12px 16px;flex:1}
-.stop .mid p{margin:0 0 10px}
-.stop .bot{padding:0 16px 16px}
-.lfoot{margin-top:30px;text-align:center;font-weight:800}
+.lbody h3{font-size:15px;letter-spacing:3px;text-transform:uppercase;color:var(--yel);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.stop{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-top:3px solid var(--red);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.stop small{color:var(--yel);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:12px}
+.stop h4{font-size:22px;font-style:italic}
+.stop p{margin:0;color:#d8deec;flex:1}
+.stop .btn{align-self:flex-start}
+.lfoot{margin-top:30px;text-align:center;color:var(--mut)}
 </style>
-<div id="lane" aria-label="Pit lane overview">
+<div id="lane" aria-label="All projects">
   <div class="lhead"><div class="wrap">
-    <div class="row"><h1>Manhit Kohli</h1><button class="btn" id="back">Back to the track</button></div>
+    <div class="row"><h2>Manhit Kohli</h2><button class="btn y" id="back">Back</button></div>
     <p>Brand manager with 4+ years building brands through content, creators and performance marketing.</p>
   </div></div>
   <div class="lbody"><div class="wrap">
     <div class="figs" id="lfigs"></div>
-    <h2>The pit stops</h2>
+    <h3>Everything in the garage</h3>
     <div class="grid" id="lgrid"></div>
     <p class="lfoot">manhitkohli@gmail.com · +91 73403 44338 · Jaipur, India</p>
   </div></div>
 </div>
 
+<style>
+#rv{display:none}
+#rv.on{display:block}
+#game{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hud{position:fixed;z-index:10;pointer-events:none}
+.hud>*{pointer-events:auto}
+#top{top:12px;left:12px;right:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#track{flex:1 1 260px;position:relative;height:44px;background:rgba(9,14,36,.85);border:1px solid rgba(255,255,255,.2);border-radius:10px}
+#track .line{position:absolute;left:18px;right:18px;top:50%;height:4px;margin-top:-2px;background:repeating-linear-gradient(90deg,#fff 0 8px,transparent 8px 14px);opacity:.5}
+#track .flag{position:absolute;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;border:2px solid #05070f;background:var(--yel);color:#05070f;font:900 12px "Titillium Web";display:grid;place-items:center;padding:0}
+#track .flag.fin{background:#fff;background-image:conic-gradient(#05070f 25%,#fff 0 50%,#05070f 0 75%,#fff 0);background-size:10px 10px}
+#track .me{position:absolute;top:50%;width:22px;height:12px;margin:-6px 0 0 -11px;background:var(--red);border:2px solid #fff;border-radius:4px;pointer-events:none}
+#speedo{left:12px;bottom:12px;background:rgba(9,14,36,.85);border:1px solid rgba(255,255,255,.2);border-left:4px solid var(--red);border-radius:10px;padding:6px 16px;text-align:center;min-width:120px}
+#speedo b{font:italic 900 32px "Titillium Web";display:block;line-height:1.1}
+#speedo small{font-weight:700;font-size:12px;letter-spacing:2px;color:var(--mut)}
+#prompt{left:50%;top:max(84px,24%);transform:translateX(-50%);display:none;text-align:center;background:var(--yel);color:#05070f;border-radius:12px;padding:10px 18px;box-shadow:0 6px 24px rgba(0,0,0,.35);max-width:calc(100vw - 32px);animation:bob .9s ease-in-out infinite alternate;font-weight:700;cursor:pointer}
+#prompt.show{display:block}
+#prompt b{font:italic 900 20px "Titillium Web";display:block}
+@keyframes bob{to{transform:translateX(-50%) translateY(-6px)}}
+#hint{left:50%;top:42%;transform:translateX(-50%);background:rgba(5,7,15,.82);color:#fff;border-radius:12px;padding:12px 18px;text-align:center;font-weight:700;max-width:calc(100vw - 32px);transition:opacity .6s}
+#hint.hide{opacity:0}
+#hint kbd{background:#fff;color:#05070f;border-radius:5px;padding:0 6px;font:900 14px "Titillium Web"}
+#pedals{right:12px;bottom:12px;display:none;gap:10px}
+.coarse #pedals{display:flex;left:12px;justify-content:space-between;pointer-events:none}
+.coarse #pedals .pedal{pointer-events:auto;width:76px;height:76px}
+.coarse #speedo{display:none}
+.pedal{width:84px;height:84px;border-radius:16px;border:2px solid rgba(255,255,255,.4);font:italic 900 16px "Titillium Web";color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
+.pedal.gas{background:#1f9d55}.pedal.brk{background:var(--red)}
+.pedal.down{transform:translateY(3px);filter:brightness(.85)}
+#lights{position:fixed;inset:0;z-index:25;display:none;place-items:center;background:rgba(5,7,15,.35);pointer-events:none}
+#lights.on{display:grid}
+#lights .box{display:grid;justify-items:center;gap:12px}
+#lights .row{display:flex;gap:10px;background:#05070f;padding:12px 16px;border-radius:14px;border:2px solid #2a3042}
+#lights i{width:40px;height:40px;border-radius:50%;background:#2a1418;border:3px solid #000}
+#lights i.on{background:#ff2b2b;box-shadow:0 0 22px #ff2b2b}
+#lights p{margin:0;font:italic 900 clamp(24px,4vw,38px) "Titillium Web";color:#fff;text-shadow:0 3px 12px rgba(0,0,0,.6);min-height:1.2em;letter-spacing:2px}
+</style>
+<div id="rv">
+<canvas id="game" aria-label="Race track. Drive with arrow keys or scroll to reach pit stops."></canvas>
+<div class="hud" id="top">
+  <button class="btn" id="toGarage">← Garage</button>
+  <div id="track" aria-label="Track map: jump to a pit stop"><div class="line"></div><div class="me" id="me"></div></div>
+  <button class="btn" id="skip">All projects</button>
+</div>
+<div class="hud" id="speedo"><b id="kmh">0</b><small>KM/H</small></div>
+<div class="hud" id="prompt" role="button" tabindex="0"><b id="ptitle">Pit 1</b><span>Press Space or tap to pit</span></div>
+<div class="hud" id="hint">Hold <kbd>↑</kbd> or <kbd>W</kbd>, or scroll, to drive.<br>Pull into each pit garage to see my work.</div>
+<div class="hud" id="pedals"><button class="pedal brk" id="brk">BRAKE</button><button class="pedal gas" id="gas">GAS</button></div>
+</div>
+<div id="lights"><div class="box"><div class="row"><i></i><i></i><i></i><i></i><i></i></div><p id="ltxt"></p></div></div>
+
 <script>
 {
 /* ---------- content ---------- */
 const FIGS=[["3Cr+","Organic views driven"],["₹3L+","Event revenue added at TPF"],["30+","Brands served"],["300+","Creators managed"],["1","National TV ad written"]];
-const fig=a=>`<div class="figs">${a.map(([n,l])=>`<div class="fig"><b class="bung">${n}</b><span>${l}</span></div>`).join('')}</div>`;
-const chips=a=>`<div class="chips">${a.map(c=>`<span>${c}</span>`).join('')}</div>`;
-const STOPS=[
- {id:'about',seg:80,pit:'Garage 1',title:'About Manhit',color:'#ffd23f',sum:'From editing streams at 16 to leading marketing for a two-city entertainment brand.',
+const fig=a=>`<div class="figs">${a.map(([n,l])=>`<div class="fig"><b>${n}</b><span>${l}</span></div>`).join('')}</div>`;
+const pills=a=>`<div class="pills">${a.map(c=>`<span>${c}</span>`).join('')}</div>`;
+const PANELS=[
+ {id:'about',part:'The driver',chip:'About me',pit:'Garage 1',title:'About Manhit',color:'#ffd23f',sum:'From editing streams at 16 to leading marketing for a two-city entertainment brand.',
   html:`<p>I started editing videos for streamers at 16 and never left marketing. Every step since has been about one thing: turning content into reach, and reach into revenue.</p>
-  <div class="tl"><div><b>Age 16</b><span>Video editor for streamers and influencers</span></div><div><b>Age 18</b><span>Sold keychains, ran my first influencer campaign</span></div><div><b>2023</b><span>Intern at The Pink Falcon, promoted to social media manager</span></div><div><b>2024</b><span>Founded Mako Marketing, grew to 30+ brands</span></div><div><b>2026</b><span>Marketing Lead, The Pink Falcon</span></div></div>
+  <div class="tl"><div><b>AGE 16</b><span>Video editor for streamers and influencers</span></div><div><b>AGE 18</b><span>Sold keychains, ran my first influencer campaign</span></div><div><b>2023</b><span>Intern at The Pink Falcon, promoted to social media manager</span></div><div><b>2024</b><span>Founded Mako Marketing, grew to 30+ brands</span></div><div><b>2026</b><span>Marketing Lead, The Pink Falcon</span></div></div>
   ${fig(FIGS)}`},
- {id:'tpf',seg:260,pit:'Pit 2',title:'The Pink Falcon',color:'#ff7aa2',sum:'Marketing Lead for an indoor entertainment venue in Gurgaon and Jaipur.',
+ {id:'bihar',part:'Front wing',chip:'Bihar Olympics',pit:'Pit 4',title:'Bihar State Olympics',color:'#8fd8ff',sum:'Side project: 3.5Cr+ views and a national TV ad.',
+  html:`<p><b>Marketing Lead · side project · 2026.</b> The front wing sets the direction for the whole car. I ran the campaign that put the state games in front of millions.</p>
+  ${fig([["3.5Cr+","Views across the campaign"],["1","National TV ad written"]])}
+  <div class="tv">TV ad clip goes here</div>
+  <ul><li>Planned and ran the creator campaign that drove reach.</li><li>Wrote the campaign ad, telecast on national television.</li></ul>`},
+ {id:'contact',part:'Cockpit',chip:'Contact',pit:'Podium',title:'Let’s race together',color:'#ffd23f',sum:'Hiring a brand manager or need a campaign? Get in touch.',
+  html:`<p>Looking for brand manager, social media head or marketing head roles, and open to side projects.</p>
+  <div class="contact"><a href="https://wa.me/917340344338"><span>WhatsApp</span><span>+91 73403 44338 →</span></a><div><span>Email</span><span>manhitkohli@gmail.com <button class="btn" id="copy" style="min-height:34px;padding:2px 10px">Copy</button></span></div><div><span>Based in</span><span>Jaipur, India</span></div></div>`},
+ {id:'tpf',part:'Sidepod',chip:'The Pink Falcon',pit:'Pit 2',title:'The Pink Falcon',color:'#ff7aa2',sum:'Marketing Lead for an indoor entertainment venue in Gurgaon and Jaipur.',
   html:`<p><b>Marketing Lead · Gurgaon &amp; Jaipur · 2026 – present.</b> I own the brand across every channel, from reels to events to creators.</p>
   ${fig([["2Cr+","Organic views from viral reels"],["₹3L+","Event revenue in the first 6 months"],["300+","Creators in the influencer program"],["5","Platforms run end to end"]])}
   <ul><li>Grew pages on Instagram, YouTube, LinkedIn, Facebook and Reddit.</li><li>Promoted to full brand ownership within a year.</li><li>Lead a team covering social, design and influencer marketing.</li></ul>`},
- {id:'mako',seg:440,pit:'Pit 3',title:'Mako Marketing',color:'#5ec45e',sum:'My own agency: 30+ brands, including Sony and Royal Enfield.',
-  html:`<p><b>Founder · 2024 – 2025.</b> I built a full-service agency from zero, with my own team, and ran it profitably while still in college.</p>
-  ${fig([["₹1.2–1.8L","Monthly revenue"],["30+","Brands served"]])}
-  ${chips(['Sony','Royal Enfield','IIM Jammu','IIT Roorkee','The Pink Falcon'])}
-  <ul><li>Delivered content creation, influencer marketing and performance marketing on Meta and Google Ads.</li><li>Grew the team and client list every month; won back The Pink Falcon as the largest account.</li></ul>`},
- {id:'bihar',seg:620,pit:'Pit 4',title:'Bihar State Olympics',color:'#8fd8ff',sum:'Side project: 3.5Cr+ views and a national TV ad.',
-  html:`<p><b>Marketing Lead · side project · 2026.</b> I ran the campaign that put the state games in front of millions.</p>
-  ${fig([["3.5Cr+","Views across the campaign"],["1","National TV ad written"]])}
-  <div class="tv">📺 TV ad clip goes here</div>
-  <ul><li>Planned and ran the creator campaign that drove reach.</li><li>Wrote the campaign ad, telecast on national television.</li></ul>`},
- {id:'reels',seg:790,pit:'Pit 5',title:'The Reels Wall',color:'#ffb347',sum:'My best-performing short-form content.',
-  html:`<p>Short-form is where my numbers come from. These are the reels that did the heavy lifting.</p>
+ {id:'reels',part:'Engine cover',chip:'Reels',pit:'Pit 5',title:'The Reels Wall',color:'#ffb347',sum:'My best-performing short-form content.',
+  html:`<p>Short-form is the engine behind my numbers. These are the reels that did the heavy lifting.</p>
   <p class="note">Reel slots below are placeholders until the links are added.</p>
   <div class="reels">${[1,2,3,4,5,6].map(n=>`<div class="reel"><span><i>▶</i>Reel ${n}</span></div>`).join('')}</div>`},
- {id:'contact',seg:940,pit:'Podium',title:'Let’s race together',color:'#ffd23f',sum:'Hiring a brand manager or need a campaign? Get in touch.',
-  html:`<p>Looking for brand manager, social media head or marketing head roles, and open to side projects.</p>
-  <div class="contact"><a href="https://wa.me/917340344338"><span>WhatsApp</span><span>+91 73403 44338 →</span></a><div><span>Email</span><span>manhitkohli@gmail.com <button class="btn white" id="copy" style="min-height:36px;padding:4px 10px">Copy</button></span></div><div><span>Based in</span><span>Jaipur, India</span></div></div>`}
+ {id:'numbers',part:'Tyres',chip:'Numbers & skills',pit:'Telemetry',title:'Numbers & Skills',color:'#c9b6ff',sum:'The telemetry: headline numbers, skills and tools.',
+  html:`<p>The telemetry behind the driver: what I've delivered and what I work with.</p>${fig(FIGS)}
+  <h3>Skills</h3>${pills(['Brand strategy','Influencer marketing','Content strategy','Meta & Google Ads','Event marketing','Ad scriptwriting'])}
+  <h3>Tools</h3>${pills(['Canva','Premiere Pro','Meta Business Suite','Google Analytics','Google Sheets'])}`},
+ {id:'mako',part:'Rear wing',chip:'Mako Marketing',pit:'Pit 3',title:'Mako Marketing',color:'#5ec45e',sum:'My own agency: 30+ brands, including Sony and Royal Enfield.',
+  html:`<p><b>Founder · 2024 – 2025.</b> I built a full-service agency from zero, with my own team, and ran it profitably while still in college.</p>
+  ${fig([["₹1.2–1.8L","Monthly revenue"],["30+","Brands served"]])}
+  ${pills(['Sony','Royal Enfield','IIM Jammu','IIT Roorkee','The Pink Falcon'])}
+  <ul><li>Delivered content creation, influencer marketing and performance marketing on Meta and Google Ads.</li><li>Grew the team and client list every month; won back The Pink Falcon as the largest account.</li></ul>`}
 ];
+const PI=id=>PANELS.findIndex(p=>p.id===id);
+const STOPS=[['about',80],['tpf',260],['mako',440],['bihar',620],['reels',790],['contact',940]].map(([id,seg])=>({...PANELS[PI(id)],seg}));
 
 /* ---------- canvas & road engine ---------- */
 const cv=document.getElementById('game'),ctx=cv.getContext('2d');
@@ -265,8 +517,6 @@ const buildSprites=()=>{
 };
 
 /* ---------- state ---------- */
-let pos=0,speed=0,keys={},gas=false,brk=false,t=0,skyOff=0,near=null,panelOpen=false,warp=null,started=false,hinted=false;
-const smoke=[];
 const proj=(p,cx,cy,cz)=>{p.c.x=-cx;p.c.y=p.w.y-cy;p.c.z=p.w.z-cz;p.s.k=DEPTH/p.c.z;p.s.x=Math.round(W/2+p.s.k*p.c.x*W/2);p.s.y=Math.round(H/2-p.s.k*p.c.y*H/2);p.s.w=Math.round(p.s.k*RW*W/2)};
 const poly=(x1,y1,x2,y2,x3,y3,x4,y4,c)=>{y1+=1;y2+=1;ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.lineTo(x3,y3);ctx.lineTo(x4,y4);ctx.closePath();ctx.fill()};
 
@@ -320,13 +570,13 @@ const drawCar=(curve)=>{
  ctx.beginPath();ctx.moveTo(-40*u,-20*u);ctx.lineTo(-20*u,-24*u);ctx.moveTo(40*u,-20*u);ctx.lineTo(20*u,-24*u);ctx.stroke();
  for(const sx of[-1,1]){const x0=sx<0?-56:34;R(x0,-38,22,38,7,'#2a2a2a');ctx.save();ctx.beginPath();ctx.roundRect(x0*u,-38*u,22*u,38*u,7*u);ctx.clip();ctx.strokeStyle='#555';ctx.lineWidth=u*1.6;const off=(pos/40)%9;for(let y=-40;y<4;y+=9){ctx.beginPath();ctx.moveTo((x0+3)*u,(y+off)*u);ctx.lineTo((x0+19)*u,(y+off)*u);ctx.stroke()}ctx.restore();ctx.beginPath();ctx.roundRect(x0*u,-38*u,22*u,38*u,7*u);ctx.stroke();ctx.fillStyle='#ffd23f';ctx.fillRect((x0+8)*u,-36*u,6*u,4*u)}
  R(-30,-18,60,13,4,'#33334a');
- R(-34,-34,15,18,5,'#ff4d2e');R(19,-34,15,18,5,'#ff4d2e');
- ctx.beginPath();ctx.moveTo(-22*u,-17*u);ctx.lineTo(-14*u,-48*u);ctx.lineTo(14*u,-48*u);ctx.lineTo(22*u,-17*u);ctx.closePath();ctx.fillStyle='#ff4d2e';ctx.fill();ctx.stroke();
- ctx.fillStyle='#fff';ctx.fillRect(-4*u,-46*u,8*u,28*u);
- ctx.beginPath();ctx.arc(0,-55*u,10*u,0,7);ctx.fillStyle='#ffd23f';ctx.fill();ctx.stroke();ctx.fillStyle='#ff4d2e';ctx.fillRect(-10*u,-57*u,20*u,4*u);
+ R(-34,-34,15,18,5,'#1f3170');R(19,-34,15,18,5,'#1f3170');
+ ctx.beginPath();ctx.moveTo(-22*u,-17*u);ctx.lineTo(-14*u,-48*u);ctx.lineTo(14*u,-48*u);ctx.lineTo(22*u,-17*u);ctx.closePath();ctx.fillStyle='#1f3170';ctx.fill();ctx.stroke();
+ ctx.fillStyle='#e2112f';ctx.fillRect(-4*u,-46*u,8*u,28*u);
+ ctx.beginPath();ctx.arc(0,-55*u,10*u,0,7);ctx.fillStyle='#ffd23f';ctx.fill();ctx.stroke();ctx.fillStyle='#1f3170';ctx.fillRect(-10*u,-57*u,20*u,4*u);
  ctx.lineWidth=Math.max(3,u*3);ctx.beginPath();ctx.arc(0,-52*u,15*u,Math.PI*1.08,Math.PI*1.92);ctx.stroke();ctx.lineWidth=Math.max(2.5,u*1.6);
  R(-12,-74,4,28,1,'#33334a');R(8,-74,4,28,1,'#33334a');
- R(-40,-84,80,13,3,'#ff4d2e');R(-44,-90,7,24,2,'#fff');R(37,-90,7,24,2,'#fff');
+ R(-40,-84,80,13,3,'#1f3170');R(-44,-90,7,24,2,'#fff');R(37,-90,7,24,2,'#fff');
  ctx.fillStyle='#fff';ctx.font=`${10*u}px Bungee`;ctx.textAlign='center';ctx.fillText('MK',0,-73.5*u);
  const bl=brk||keys.down;ctx.fillStyle=bl||Math.floor(t*4)%2?'#ff2b2b':'#7a1f1f';ctx.beginPath();ctx.roundRect(-4*u,-15*u,8*u,6*u,2*u);ctx.fill();ctx.stroke();
  ctx.restore();
@@ -341,53 +591,111 @@ const drawFx=(car,accel)=>{
  if(sp>.7){ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=3;const n=Math.floor((sp-.7)*40);for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,r1=Math.max(W,H)*(.35+Math.random()*.2),r2=r1+40+Math.random()*80;const cx=W/2,cy=H*.5;ctx.beginPath();ctx.moveTo(cx+Math.cos(a)*r1,cy+Math.sin(a)*r1*.7);ctx.lineTo(cx+Math.cos(a)*r2,cy+Math.sin(a)*r2*.7);ctx.stroke()}}
 };
 
-/* ---------- HUD ---------- */
-const $=id=>document.getElementById(id);
-const trk=$('track'),me=$('me'),prompt=$('prompt');
-STOPS.forEach((s,i)=>{const b=document.createElement('button');b.className='flag'+(s.id=='contact'?' fin':'');b.textContent=s.id=='contact'?'':i+1;b.title=s.title;b.setAttribute('aria-label','Drive to '+s.title);b.style.left=`calc(18px + (100% - 36px) * ${s.seg/(FIN+10)})`;b.onclick=()=>goTo(i);trk.appendChild(b)});
-const goTo=i=>{closePanel();lane.classList.remove('open');warp={from:pos,to:Math.max(0,STOPS[i].seg*SL-PZ-12*SL),t:0,open:i}};
 
-/* ---------- panel ---------- */
-const panel=$('panel'),card=$('card'),lane=$('lane');
-let cur=0;
-const openPanel=i=>{cur=i;const s=STOPS[i];panelOpen=true;
- card.innerHTML=`<header style="background:${s.color}"><div><small>${s.pit}</small><h2 id="ptl">${s.title}</h2></div><button class="x" id="cx" aria-label="Close">✕</button></header><div class="body">${s.html}<div class="nav">${i>0?`<button class="btn white" id="pv">← ${STOPS[i-1].title}</button>`:'<span></span>'}${i<STOPS.length-1?`<button class="btn red" id="nx">Back on track →</button>`:`<button class="btn white" id="lp">See the pit lane</button>`}</div></div>`;
- panel.classList.add('open');$('cx').onclick=closePanel;const pv=$('pv'),nx=$('nx'),lp=$('lp'),cp=$('copy');
- if(pv)pv.onclick=()=>openPanel(i-1);if(nx)nx.onclick=()=>{closePanel();speed=MAXS*.45};if(lp)lp.onclick=()=>{closePanel();openLane()};
+/* ---------- garage camera ---------- */
+const $=id=>document.getElementById(id);
+const svg=$('scene'),G=$('garage'),side=$('side'),lane=$('lane'),pinsEl=$('pins');
+let panelOpen=false,racing=false,curP=-1;
+const portrait=()=>innerWidth/innerHeight<1;
+const OV=()=>portrait()?{x:470,y:-40,w:1100,h:880}:{x:0,y:0,w:1600,h:820};
+let vb=OV();
+const setVB=v=>{vb=v;svg.setAttribute('viewBox',`${v.x} ${v.y} ${v.w} ${v.h}`)};
+let tw=0;
+const tween=(to,ms=750)=>new Promise(res=>{const from={...vb},t0=performance.now(),id=++tw;
+ const step=now=>{if(id!==tw)return res();const p=Math.min(1,(now-t0)/ms),e=p<.5?4*p*p*p:1-(-2*p+2)**3/2;
+  setVB({x:from.x+(to.x-from.x)*e,y:from.y+(to.y-from.y)*e,w:from.w+(to.w-from.w)*e,h:from.h+(to.h-from.h)*e});
+  if(p<1)requestAnimationFrame(step);else res()};requestAnimationFrame(step)});
+const rootBox=el=>{const b=el.getBBox(),m=svg.getScreenCTM().inverse().multiply(el.getScreenCTM());
+ const pts=[[b.x,b.y],[b.x+b.width,b.y],[b.x,b.y+b.height],[b.x+b.width,b.y+b.height]].map(([x,y])=>{const p=svg.createSVGPoint();p.x=x;p.y=y;return p.matrixTransform(m)});
+ const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y);return{x:Math.min(...xs),y:Math.min(...ys),w:Math.max(...xs)-Math.min(...xs),h:Math.max(...ys)-Math.min(...ys)}};
+const visAspect=()=>innerWidth>820?(innerWidth-440)/innerHeight:innerWidth/(innerHeight*.44);
+const focusBox=el=>{const b=rootBox(el),a=visAspect();let w=Math.max(b.w*2.1,560),h=Math.max(b.h*1.9,360);
+ if(w/h<a)w=h*a;else h=w/a;return{x:b.x+b.w/2-w/2,y:b.y+b.h/2-h/2,w,h}};
+const layout=()=>{const P=portrait(),a=(id,k,v)=>$(id).setAttribute(k,v);
+ a('drv','transform',P?'translate(360 -170)':'');a('carG','transform',P?'translate(480 520)':'translate(480 430)');
+ a('cshadow','cy',P?808:718);a('refl','transform',P?'translate(0 1614) scale(1 -1)':'translate(0 1434) scale(1 -1)');a('reflMR','y',P?810:720);
+ a('fl1','y',P?600:580);a('fl2','y',P?600:580);a('btxt','x',P?1020:1030);
+ for(const id of['flines','board','cones'])$(id).style.display=P?'none':'';
+ if(!panelOpen||racing)setVB(OV());placePins()};
+
+/* ---------- pins ---------- */
+const SHORT={about:'About me',bihar:'Bihar',contact:'Contact',tpf:'TPF',reels:'Reels',numbers:'Stats',mako:'Mako'};
+const PINS=[['about','#drv',.5,.06,'l'],['bihar','#carG [data-p=bihar]',.75,.1,''],['contact','#ck',.55,.15,''],['tpf','[data-p=tpf]',.55,.35,''],['reels','[data-p=reels]',.4,.02,''],['numbers','[data-p=numbers] g',.5,.5,'l'],['mako','[data-p=mako]',.6,.04,'']];
+pinsEl.innerHTML=PINS.map(([id,,,,c])=>`<button class="pin ${c}" data-id="${id}" aria-label="Open ${PANELS[PI(id)].title}"><i>+</i><span><em class="lg">${PANELS[PI(id)].chip}</em><em class="sm">${SHORT[id]}</em></span></button>`).join('');
+const placePins=()=>{[...pinsEl.children].forEach((b,i)=>{const[,sel,ax,ay]=PINS[i],el=svg.querySelector(sel);const bb=el.getBBox(),p=svg.createSVGPoint();p.x=bb.x+bb.width*ax;p.y=bb.y+bb.height*ay;const s=p.matrixTransform(el.getScreenCTM());b.style.left=s.x+'px';b.style.top=s.y+'px'})};
+pinsEl.addEventListener('click',e=>{const b=e.target.closest('.pin');if(b)openPanel(PI(b.dataset.id))});
+
+/* ---------- side panel ---------- */
+const elFor=id=>id==='about'?$('drv'):id==='contact'?$('ck'):svg.querySelector(`#carG [data-p=${id}]`);
+const openPanel=async i=>{const s=PANELS[i];curP=i;panelOpen=true;
+ side.innerHTML=`<header><div><small>${racing?s.pit:s.part}</small><h2 id="ptl">${s.title}</h2><span class="bar"></span></div><button class="x" id="cx" aria-label="Close">✕</button></header><div class="body">${s.html}<div class="nav">${i>0?`<button class="btn" id="pv">← ${PANELS[i-1].chip}</button>`:'<span></span>'}${racing?`<button class="btn r" id="nx">Back on track →</button>`:i<PANELS.length-1?`<button class="btn y" id="nx">${PANELS[i+1].chip} →</button>`:`<button class="btn r" id="nx">Race 🏁</button>`}</div></div>`;
+ side.scrollTop=0;side.setAttribute('aria-hidden','false');
+ $('cx').onclick=closePanel;const pv=$('pv'),nx=$('nx'),cp=$('copy');
+ if(pv)pv.onclick=()=>openPanel(i-1);
+ nx.onclick=()=>{if(racing){closePanel();speed=MAXS*.45}else if(i<PANELS.length-1)openPanel(i+1);else{closePanel();startRace()}};
  if(cp)cp.onclick=()=>{navigator.clipboard?.writeText('manhitkohli@gmail.com').then(()=>cp.textContent='Copied',()=>cp.textContent='Select it')};
- $('cx').focus()};
-const closePanel=()=>{panel.classList.remove('open');panelOpen=false};
-panel.addEventListener('click',e=>{if(e.target===panel)closePanel()});
+ if(racing){side.classList.add('open');return}
+ G.dataset.f=s.id;G.classList.add('pan');$('drv').classList.toggle('act',s.id==='about');
+ const target=focusBox(elFor(s.id));
+ setTimeout(()=>side.classList.add('open'),220);
+ await tween(target,800);
+ $('cx').focus({preventScroll:true})};
+const closePanel=()=>{if(!panelOpen)return;panelOpen=lane.classList.contains('open');curP=-1;side.classList.remove('open');side.setAttribute('aria-hidden','true');
+ if(racing)return;delete G.dataset.f;$('drv').classList.remove('act');G.classList.remove('pan');tween(OV(),700).then(placePins)};
 
 const openLane=()=>{lane.classList.add('open');panelOpen=true;$('back').focus()};
-$('lfigs').innerHTML=FIGS.map(([n,l])=>`<div class="fig"><b class="bung">${n}</b><span>${l}</span></div>`).join('');
-$('lgrid').innerHTML=STOPS.map((s,i)=>`<article class="stop"><div class="top" style="background:${s.color}"><small>${s.pit}</small><h3>${s.title}</h3></div><div class="mid"><p>${s.sum}</p></div><div class="bot"><button class="btn white" data-i="${i}">Open</button></div></article>`).join('');
-$('lgrid').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){lane.classList.remove('open');openPanel(+b.dataset.i)}});
-$('skip').onclick=openLane;$('back').onclick=()=>{lane.classList.remove('open');panelOpen=false};
+const closeLane=()=>{lane.classList.remove('open');panelOpen=side.classList.contains('open')};
+$('lfigs').innerHTML=FIGS.map(([n,l])=>`<div class="fig"><b>${n}</b><span>${l}</span></div>`).join('');
+$('lgrid').innerHTML=PANELS.map((s,i)=>`<article class="stop"><small>${s.part}</small><h4>${s.title}</h4><p>${s.sum}</p><button class="btn y" data-i="${i}">Open</button></article>`).join('');
+$('lgrid').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){closeLane();openPanel(+b.dataset.i)}});
+$('gall').onclick=openLane;$('skip').onclick=openLane;$('back').onclick=closeLane;
 
-/* ---------- input ---------- */
+for(const el of svg.querySelectorAll('.part')){
+ if(el.closest('use'))continue;
+ const go=()=>openPanel(PI(el.dataset.p));
+ el.addEventListener('click',e=>{e.stopPropagation();go()});
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+}
+svg.addEventListener('click',e=>{if(panelOpen&&!racing&&!e.target.closest('.part'))closePanel()});
+addEventListener('resize',()=>{layout();if(panelOpen&&!racing&&curP>=0)setVB(focusBox(elFor(PANELS[curP].id)))});
+
+/* ---------- shutter ---------- */
+const sh=$('shutter');
+const openShutter=()=>{sh.classList.add('up');G.classList.remove('dark');setTimeout(()=>{sh.style.display='none';placePins()},850)};
+sh.onclick=openShutter;
+
+/* ---------- race HUD ---------- */
+const trk=$('track'),me=$('me'),prompt=$('prompt');
+STOPS.forEach((s,i)=>{const b=document.createElement('button');b.className='flag'+(s.id=='contact'?' fin':'');b.textContent=s.id=='contact'?'':i+1;b.title=s.title;b.setAttribute('aria-label','Drive to '+s.title);b.style.left=`calc(18px + (100% - 36px) * ${s.seg/(FIN+10)})`;b.onclick=()=>goTo(i);trk.appendChild(b)});
+let warp=null;
+const goTo=i=>{closePanel();closeLane();warp={from:pos,to:Math.max(0,STOPS[i].seg*SL-PZ-12*SL),t:0,open:PI(STOPS[i].id)}};
+
+let pos=0,speed=0,keys={},gas=false,brk=false,t=0,skyOff=0,near=null,go=false,hinted=false,built=false,raf=0;
+const smoke=[];
 const km={ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down'};
 addEventListener('keydown',e=>{
- if(e.key==='Escape'){if(panel.classList.contains('open'))closePanel();else if(lane.classList.contains('open')){lane.classList.remove('open');panelOpen=false}return}
- if(panelOpen)return;
+ if(!sh.classList.contains('up')){openShutter();return}
+ if(e.key==='Escape'){if(side.classList.contains('open'))closePanel();else if(lane.classList.contains('open'))closeLane();return}
+ if(!racing||panelOpen)return;
  if(km[e.code]){keys[km[e.code]]=true;e.preventDefault()}
- if((e.code==='Space'||e.code==='Enter')&&near!=null){e.preventDefault();openPanel(near)}
+ if((e.code==='Space'||e.code==='Enter')&&near!=null){e.preventDefault();openPanel(PI(STOPS[near].id))}
 });
 addEventListener('keyup',e=>{if(km[e.code])keys[km[e.code]]=false});
-addEventListener('wheel',e=>{if(panelOpen||!started)return;speed+=Math.max(-120,Math.min(120,e.deltaY))*MAXS*.0035},{passive:true});
+addEventListener('wheel',e=>{if(!racing||panelOpen||!go)return;speed+=Math.max(-120,Math.min(120,e.deltaY))*MAXS*.0035},{passive:true});
 let ty=null;
 cv.addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});
-cv.addEventListener('touchmove',e=>{if(ty==null||panelOpen)return;const y=e.touches[0].clientY;speed+=(ty-y)*MAXS*.006;ty=y},{passive:true});
+cv.addEventListener('touchmove',e=>{if(ty==null||panelOpen||!go)return;const y=e.touches[0].clientY;speed+=(ty-y)*MAXS*.006;ty=y},{passive:true});
 const pedal=(el,set)=>{const on=e=>{e.preventDefault();set(true);el.classList.add('down')},off=()=>{set(false);el.classList.remove('down')};el.addEventListener('pointerdown',on);for(const ev of['pointerup','pointerleave','pointercancel'])el.addEventListener(ev,off)};
 pedal($('gas'),v=>gas=v);pedal($('brk'),v=>brk=v);
-prompt.onclick=()=>{if(near!=null)openPanel(near)};
-prompt.onkeydown=e=>{if(e.key==='Enter'&&near!=null)openPanel(near)};
+prompt.onclick=()=>{if(near!=null)openPanel(PI(STOPS[near].id))};
+prompt.onkeydown=e=>{if(e.key==='Enter'&&near!=null)openPanel(PI(STOPS[near].id))};
+if(document.documentElement.classList.contains('coarse')){$('hint').innerHTML='Hold <b>GAS</b> or swipe up to drive.<br>Pull into each pit garage to see my work.';$('ghint').textContent='Tap the driver or any + on the car'}
 
-/* ---------- loop ---------- */
-let last=performance.now();
+let last=0;
 const frame=now=>{
- const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;
- const up=(keys.up||gas)&&!panelOpen&&started,dn=(keys.down||brk)&&!panelOpen&&started;
+ if(!racing){raf=0;return}
+ const dt=Math.min(.05,(now-(last||now))/1000);last=now;t+=dt;
+ const up=(keys.up||gas)&&!panelOpen&&go,dn=(keys.down||brk)&&!panelOpen&&go;
  if(warp){warp.t+=dt/1.1;const p=Math.min(1,warp.t);pos=eio(warp.from,warp.to,p);speed=MAXS*.6*Math.sin(p*Math.PI);if(p>=1){speed=0;const i=warp.open;warp=null;openPanel(i)}}
  else{
   if(up)speed+=MAXS/2.4*dt;else if(dn)speed-=MAXS*1.1*dt;
@@ -401,35 +709,39 @@ const frame=now=>{
  const base=segs[Math.floor(pos/SL)];
  skyOff+=base.curve*speed*dt*.002;
  drawBg();drawRoad();const car=drawCar(base.curve);drawFx(car,up&&!warp);
- // near pit?
  const cz=pos+PZ;near=null;
  STOPS.forEach((s,i)=>{const d=s.seg*SL-cz;if(d>-2*SL&&d<34*SL)near=i});
  if(near!=null&&!panelOpen&&!warp){$('ptitle').textContent=`${STOPS[near].pit}: ${STOPS[near].title}`;prompt.classList.add('show')}else prompt.classList.remove('show');
  $('kmh').textContent=Math.round(Math.abs(speed)/MAXS*320);
  me.style.left=`calc(18px + (100% - 36px) * ${Math.min(1,cz/((FIN+10)*SL))})`;
- requestAnimationFrame(frame);
+ raf=requestAnimationFrame(frame);
 };
 
-/* ---------- loader ---------- */
-const go=()=>{if(started)return;started=true;$('loader').classList.add('gone');setTimeout(()=>{$('loader').style.display='none'},600)};
-$('skipL').onclick=go;
-const runLoader=async()=>{
- const t0=performance.now(),dur=matchMedia('(prefers-reduced-motion:reduce)').matches?300:2200;
- await new Promise(r=>{const tick=()=>{const p=Math.min(1,(performance.now()-t0)/dur);$('revbar').style.width=p*100+'%';$('ldtxt').textContent=(p<.5?'Warming up the tyres… ':p<.9?'Revving the engine… ':'Ready… ')+Math.round(p*100)+'%';if(p<1&&!started)requestAnimationFrame(tick);else r()};tick()});
- const L=[...document.querySelectorAll('#lights b')];
- for(const b of L){if(started)return;b.classList.add('on');await new Promise(r=>setTimeout(r,330))}
- await new Promise(r=>setTimeout(r,450));L.forEach(b=>b.classList.remove('on'));$('ldtxt').textContent='Lights out — and away we go!';
- await new Promise(r=>setTimeout(r,500));go();
+/* ---------- race / garage switching ---------- */
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let lightsRun=0;
+const startRace=async()=>{
+ closePanel();closeLane();
+ if(!built){await (document.fonts?document.fonts.ready:0);if(!built){buildSprites();built=true}}
+ racing=true;go=false;G.style.display='none';$('rv').classList.add('on');resize();
+ last=0;if(!raf)raf=requestAnimationFrame(frame);
+ const run=++lightsRun,L=[...document.querySelectorAll('#lights i')],lt=$('lights');
+ L.forEach(b=>b.classList.remove('on'));$('ltxt').textContent='';lt.classList.add('on');
+ const fast=matchMedia('(prefers-reduced-motion:reduce)').matches?60:200;
+ for(const b of L){await sleep(fast);if(run!==lightsRun)return;b.classList.add('on')}
+ await sleep(fast*1.5);if(run!==lightsRun)return;
+ L.forEach(b=>b.classList.remove('on'));$('ltxt').textContent='LIGHTS OUT';go=true;
+ await sleep(600);if(run===lightsRun)lt.classList.remove('on');
 };
+const toGarage=()=>{lightsRun++;$('lights').classList.remove('on');closePanel();closeLane();racing=false;go=false;speed=0;keys={};gas=brk=false;panelOpen=false;$('rv').classList.remove('on');G.style.display='';delete G.dataset.f;G.classList.remove('pan');$('drv').classList.remove('act');setVB(OV());requestAnimationFrame(placePins)};
+$('race').onclick=startRace;$('toGarage').onclick=toGarage;
 
-if(document.documentElement.classList.contains('coarse'))$('hint').innerHTML='Hold <b>GAS</b> or swipe up to drive.<br>Pull into each pit garage to see my work.';
-const start=d=>{
- if(d&&typeof d.pos==='number')pos=d.pos;
- window.claude?.hot?.snapshot?.(()=>({pos}));
- (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{buildSprites();requestAnimationFrame(frame)});
- if(d&&typeof d.pos==='number')go();else runLoader();
-};
-window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+layout();
+window.claude?.hot?.snapshot?.(()=>({pos,racing}));
+const boot=d=>{if(d&&typeof d.pos==='number')pos=d.pos;const f=document.fonts?document.fonts.ready:Promise.resolve();
+ if(d&&(d.racing||typeof d.pos==='number')){sh.style.display='none';G.classList.remove('dark');sh.classList.add('up')}else setTimeout(openShutter,250);
+ f.then(()=>{layout();if(d&&d.racing)startRace()})};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
 </body>
